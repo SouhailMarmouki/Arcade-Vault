@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arcade Vault — Mini-Games Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hub-header">
+    <div class="brand-block">
+      <div class="brand-mark" aria-hidden="true">AV</div>
+      <div>
+        <h1>Arcade Vault</h1>
+        <p class="subtitle">Interactive Puzzle, Arcade, Racing &amp; Platform Suite</p>
+      </div>
+    </div>
+
+    <div class="hub-controls">
+      <div class="segmented-control" role="group" aria-label="Difficulty">
+        <span class="control-label">Difficulty</span>
+        <div class="seg-buttons" id="difficultyGroup">
+          <button type="button" class="seg-btn" data-diff="easy">Easy</button>
+          <button type="button" class="seg-btn is-active" data-diff="medium">Medium</button>
+          <button type="button" class="seg-btn" data-diff="hard">Hard</button>
+        </div>
+      </div>
+
+      <button type="button" id="soundToggleBtn" class="icon-pill" aria-pressed="true">
+        <span class="status-dot"></span>
+        <span>Sound: ON</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="hub-main">
+    <section id="catalogView" class="catalog-view">
+      <section class="hero-summary" aria-label="Player Summary">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">15 Built-In Mini-Games · Local Save</span>
+          <h2>Pick a game, chase high scores, and unlock higher levels.</h2>
+          <p>Switch difficulty anytime, filter by genre or favorites, and play smoothly on desktop or touch screens.</p>
+        </div>
+
+        <div class="summary-strip">
+          <div class="summary-chip">
+            <span class="chip-label">Total Best</span>
+            <strong id="totalBestScore">0</strong>
+          </div>
+          <div class="summary-chip">
+            <span class="chip-label">Games Played</span>
+            <strong id="totalGamesPlayed">0</strong>
+          </div>
+          <div class="summary-chip">
+            <span class="chip-label">Favorites</span>
+            <strong id="summaryFavCount">0</strong>
+          </div>
+          <button type="button" id="randomGameBtn" class="primary-btn">Surprise Me</button>
+        </div>
+      </section>
+
+      <div class="toolbar-panel">
+        <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Game Categories">
+          <button type="button" class="cat-tab is-active" data-cat="all" role="tab">All Games <span class="count-pill" id="countAll">15</span></button>
+          <button type="button" class="cat-tab" data-cat="favorites" role="tab">Favorites <span class="count-pill" id="countFav">0</span></button>
+          <button type="button" class="cat-tab" data-cat="puzzle" role="tab">Puzzle</button>
+          <button type="button" class="cat-tab" data-cat="arcade" role="tab">Arcade</button>
+          <button type="button" class="cat-tab" data-cat="racing" role="tab">Racing</button>
+          <button type="button" class="cat-tab" data-cat="platform" role="tab">Platform</button>
+        </div>
+
+        <div class="search-box">
+          <input type="search" id="gameSearchInput" placeholder="Search games..." aria-label="Search games" />
+        </div>
+      </div>
+
+      <div id="gamesCatalog" class="games-grid">
+        <!-- PUZZLE GAMES -->
+        <article class="game-card" data-game-card="sudoku" data-cat="puzzle">
+          <div class="card-top">
+            <span class="badge badge-puzzle">Puzzle</span>
+            <button type="button" class="fav-btn" data-fav="sudoku" title="Favorite" aria-label="Favorite Sudoku">☆</button>
+          </div>
+          <h2>Sudoku</h2>
+          <p>Fill rows, columns, and 3x3 boxes with digits 1–9 without repeats.</p>
+          <div class="progress-strip">
+            <span class="card-meta" data-stats="sudoku">Best: 0 · Played: 0</span>
+            <span class="level-tag" data-level="sudoku">Lv.1</span>
+          </div>
+          <button type="button" class="play-btn" data-play="sudoku">Play Now</button>
+        </article>
+
+        <article class="game-card" data-game-card="memory-cards" data-cat="puzzle">
+          <div class="card-top">
+            <span class="badge badge-puzzle">Puzzle</span>
+            <button type="button" class="fav-btn" data-fav="memory-cards" title="Favorite" aria-label="Favorite Memory Cards">☆</button>
+          </div>
+          <h2>Memory Cards</h2>
+          <p>Flip cards to match all pairs in as few attempts as possible.</p>
+          <div class="progress-strip">
+            <span class="card-meta" data-stats="memory-cards">Best: 0 · Played: 0</span>
+            <span class="level-tag" data-level="memory-cards">Lv.1</span>
+          </div>
+          <button type="button" class="play-btn" data-play="memory-cards">Play Now</button>
+        </article>
+
+        <article class="game-card" data-game-card="tic-tac-toe" data-cat="puzzle">
+          <div class="card-top">
+            <span class="badge badge-puzzle">Puzzle</span>
+            <button type="button" class="fav-btn" data-fav="tic-tac-toe" title="Favorite" aria-label="Favorite Tic-Tac-Toe">☆</button>
+          </div>
+          <h2>Tic-Tac-Toe</h2>
+          <p>Line up three in a row and outsmart the AI opponent.</p>
+          <div class="progress-strip">
+            <span class="card-meta" data-stats="tic-tac-toe">Best: 0 · Played: 0</span>
+            <span class="level-tag" data-level="tic-tac-toe">Lv.1</span>
+          </div>
+          <button type="button" class="play-btn" data-play="tic-tac-toe">Play Now</button>
+        </article>
+
+        <article class="game-card" data-game-card="game-2048" data-cat="puzzle">
+          <div class="card-top">
+            <span class="badge badge-puzzle">Puzzle</span>
+            <button type="button" class="fav-btn" data-fav="game-2048" title="Favorite" aria-label="Favorite 2048">☆</button>
+          </div>
+          <h2>2048</h2>
+          <p>Slide and merge matching tiles to reach 2048.</p>
+          <div class="progress-strip">
+            <span class="card-meta" data-stats="game-2048">Best: 0 · Played: 0</span>
+            <span class="level-tag" data-level="game-2048">Lv.1</span>
+          </div>
+          <button type="button" class="play-btn" data-play="game-2048">Play Now</button>
+        </article>
+
+        <article class="game-card" data-game-card="minesweeper" data-cat="puzzle">
+          <div class="card-top">
+            <span class="badge badge-puzzle">Puzzle</span>
+            <button type="button" class="fav-btn" data-fav="minesweeper" title="Favorite" aria-label="Favorite Minesweeper">☆</button>
+          </div>
+          <h2>Minesweeper</h2>
+          <p>Use number hints to clear safe cells and flag every mine.</p>
+          <div class="progress-strip">
+            <span class="card-meta" data-stats="minesweeper">Best: 0 · Played: 0</span>
+            <span class="level-tag" data-level="minesweeper">Lv.1</span>
+          </div>
+          <button type="button" class="play-btn" data-play="minesweeper">Play Now</button>
+        </article>
+
+        <!-- ARCADE GAMES -->
+        <article class="game-card" data-game-card="snake" data-cat="arcade">
+          <div class="card-top">
+            <span class="badge badge-arcade">Arcade</span>
+            <button type="button" class="fav-btn" data-fav="snake" title="Favorite" aria-label="Favorite Snake">☆</button>
+          </div>
+          <h2>Snake</h2>
+          <p>Eat food to grow longer and score points without hitting walls or yourself.</p>
+          <div class="progress-strip">
+            <span class="card-meta" data-stats="snake">Best: 0 · Played: 0</span>
+            <span class="level-tag" data-level="snake">Lv.1</span>
+          </div>
+          <button type="button" class="play-btn" data-play="snake">Play Now</button>
+        </article>
+
+        <article class="game-card" data-game-card="flappy-bird" data-cat="arcade">
+          <div class="card-top">
+            <span class="badge badge-arcade">Arcade</span>
+            <button type="button" class="fav-btn" data-fav="flappy-bird" title="Favorite" aria-label="Favorite Flappy Bird">☆</button>
+          </div>
+          <h2>Flappy Bird</h2>
+          <p>Tap or press Space to fly through pipe gaps and rack up points.</p>
+          <div class="progress-strip">
+            <span class="card-meta" data-stats="flappy-bird">Best: 0 · Played: 0</span>
+            <span class="level-tag" data-level="flappy-bird">Lv.1</span>
+          </div>
+          <button type="button" class="play-btn" data-play="flappy-bird">Play Now</button>
+        </article>
+
+        <article class="game-card" data-game-card="breakout" data-cat="arcade">
+          <div class="card-top">
+            <span class="badge badge-arcade">Arcade</span>
+            <button type="button" class="fav-btn" data-fav="breakout" title="Favorite" aria-label="Favorite Breakout">☆</button>
+          </div>
+          <h2>Breakout</h2>
+          <p>Bounce the ball with your paddle to smash every brick and clear levels.</p>
+          <div class="progress-strip">
+            <span class="card-meta" data-stats="breakout">Best: 0 · Played: 0</span>
+            <span class="level-tag" data-level="breakout">Lv.1</span>
+          </div>
+          <button type="button" class="play-btn" data-play="breakout">Play Now</button>
+        </article>
+
+        <article class="game-card" data-game-card="space-shooter" data-cat="arcade">
+          <div class="card-top">
+            <span class="badge badge-arcade">Arcade</span>
+            <button type="button" class="fav-btn" data-fav="space-shooter" title="Favorite" aria-label="Favorite Space Shooter">☆</button>
+          </div>
+          <h2>Space Shooter</h2>
+          <p>Blast incoming ships, survive boss waves, and protect your hull.</p>
+          <div class="progress-strip">
+            <span class="card-meta" data-stats="space-shooter">Best: 0 · Played: 0</span>
+            <span class="level-tag" data-level="space-shooter">Lv.1</span>
+          </div>
+          <button type="button" class="play-btn" data-play="space-shooter">Play Now</button>
+        </article>
+
+        <article class="game-card" data-game-card="pong" data-cat="arcade">
+          <div class="card-top">
+            <span class="badge badge-arcade">Arcade</span>
+            <button type="button" class="fav-btn" data-fav="pong" title="Favorite" aria-label="Favorite Pong">☆</button>
+          </div>
+          <h2>Pong</h2>
+          <p>Deflect the ball past the AI paddle in classic rally action.</p>
+          <div class="progress-strip">
+            <span class="card-meta" data-stats="pong">Best: 0 · Played: 0</span>
+            <span class="level-tag" data-level="pong">Lv.1</span>
+          </div>
+          <button type="button" class="play-btn" data-play="pong">Play Now</button>
+        </article>
+
+        <!-- RACING GAME -->
+        <article class="game-card" data-game-card="racing" data-cat="racing">
+          <div class="card-top">
+            <span class="badge badge-racing">Racing</span>
+            <button type="button" class="fav-btn" data-fav="racing" title="Favorite" aria-label="Favorite Turbo Racer">☆</button>
+          </div>
+          <h2>Turbo Racer</h2>
+          <p>Accelerate, brake, steer past traffic, and complete laps at rising speeds.</p>
+          <div class="progress-strip">
+            <span class="card-meta" data-stats="racing">Best: 0 · Played: 0</span>
+            <span class="level-tag" data-level="racing">Lv.1</span>
+          </div>
+          <button type="button" class="play-btn" data-play="racing">Play Now</button>
+        </article>
+
+        <!-- PLATFORM GAME -->
+        <article class="game-card" data-game-card="platformer" data-cat="platform">
+          <div class="card-top">
+            <span class="badge badge-platform">Platform</span>
+            <button type="button" class="fav-btn" data-fav="platformer" title="Favorite" aria-label="Favorite Sky Hopper">☆</button>
+          </div>
+          <h2>Sky Hopper</h2>
+          <p>Jump across platforms, defeat patrol bots, hit checkpoints, and reach the flag.</p>
+          <div class="progress-strip">
+            <span class="card-meta" data-stats="platformer">Best: 0 · Played: 0</span>
+            <span class="level-tag" data-level="platformer">Lv.1</span>
+          </div>
+          <button type="button" class="play-btn" data-play="platformer">Play Now</button>
+        </article>
+      
+        <!-- NEW ARCADE & REFLEX GAMES -->
+        <article class="game-card" data-game-card="simon-says" data-cat="arcade">
+          <div class="card-top">
+            <span class="badge badge-arcade">Arcade</span>
+            <button type="button" class="fav-btn" data-fav="simon-says" title="Favorite" aria-label="Favorite Simon Sequence">☆</button>
+          </div>
+          <h2>Simon Sequence</h2>
+          <p>Watch the glowing color pattern and repeat longer sequences without slipping.</p>
+          <div class="progress-strip">
+            <span class="card-meta" data-stats="simon-says">Best: 0 · Played: 0</span>
+            <span class="level-tag" data-level="simon-says">Lv.1</span>
+          </div>
+          <button type="button" class="play-btn" data-play="simon-says">Play Now</button>
+        </article>
+
+        <article class="game-card" data-game-card="color-dash" data-cat="arcade">
+          <div class="card-top">
+            <span class="badge badge-arcade">Arcade</span>
+            <button type="button" class="fav-btn" data-fav="color-dash" title="Favorite" aria-label="Favorite Color Dash">☆</button>
+          </div>
+          <h2>Color Dash</h2>
+          <p>Match the falling orb's color with your rotating shield before impact.</p>
+          <div class="progress-strip">
+            <span class="card-meta" data-stats="color-dash">Best: 0 · Played: 0</span>
+            <span class="level-tag" data-level="color-dash">Lv.1</span>
+          </div>
+          <button type="button" class="play-btn" data-play="color-dash">Play Now</button>
+        </article>
+
+        <article class="game-card" data-game-card="word-scramble" data-cat="puzzle">
+          <div class="card-top">
+            <span class="badge badge-puzzle">Puzzle</span>
+            <button type="button" class="fav-btn" data-fav="word-scramble" title="Favorite" aria-label="Favorite Word Scramble">☆</button>
+          </div>
+          <h2>Word Scramble</h2>
+          <p>Unscramble shuffled words using letter tiles or keyboard to build high combos.</p>
+          <div class="progress-strip">
+            <span class="card-meta" data-stats="word-scramble">Best: 0 · Played: 0</span>
+            <span class="level-tag" data-level="word-scramble">Lv.1</span>
+          </div>
+          <button type="button" class="play-btn" data-play="word-scramble">Play Now</button>
+        </article>
+      </div>
+
+      <div id="emptyFilterState" class="empty-state hidden">
+        <p>No games match your current filter or search.</p>
+        <button type="button" id="resetFiltersBtn">Reset Filters</button>
+      </div>
+    </section>
+
+    <section id="gameStage" class="game-stage hidden" aria-live="polite">
+      <div class="stage-topbar">
+        <button type="button" id="backToMenuBtn" class="ghost-btn">← All Games</button>
+
+        <div class="stage-title-group">
+          <h2 id="activeGameTitle">Game</h2>
+          <span id="activeDiffBadge" class="diff-pill">Medium</span>
+        </div>
+
+        <div class="hud">
+          <span id="extraHudSlot" class="extra-hud"></span>
+          <div class="stat-box">
+            <span class="stat-label">Score</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Best</span>
+            <strong id="bestValue">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-subbar">
+        <div class="stage-actions" style="margin: 0;">
+          <button type="button" id="pauseResumeBtn">Pause</button>
+          <button type="button" id="restartGameBtn">Restart</button>
+          <button type="button" id="howToPlayBtn">How to Play</button>
+        </div>
+
+        <div class="mode-pills" role="group" aria-label="Session Mode">
+          <span class="mode-label">Mode</span>
+          <button type="button" class="mode-btn is-active" data-mode="standard">Standard</button>
+          <button type="button" class="mode-btn" data-mode="marathon">Marathon</button>
+        </div>
+
+        <span id="streakBadge" class="streak-chip">Streak: 0</span>
+      </div>
+
+      <div id="howToPlayBox" class="how-to-play hidden">
+        <strong>How to Play:</strong>
+        <p id="howToPlayText"></p>
+      </div>
+
+      <div class="board-wrapper">
+        <div id="gameMount" class="game-mount"></div>
+
+        <div id="gameOverlay" class="game-overlay hidden">
+          <div class="overlay-card">
+            <span id="overlayTag" class="overlay-tag">READY</span>
+            <h3 id="overlayTitle"></h3>
+            <p id="overlayMessage"></p>
+            <div class="overlay-buttons">
+              <button type="button" id="overlayActionBtn" class="primary-btn">Start</button>
+              <button type="button" id="overlayMenuBtn" class="ghost-btn">Back to Hub</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="touchPad" class="touch-pad hidden" aria-label="Touch Controls">
+        <button type="button" data-dir="up" aria-label="Up">▲</button>
+        <div class="touch-row">
+          <button type="button" data-dir="left" aria-label="Left">◀</button>
+          <button type="button" data-dir="down" aria-label="Down">▼</button>
+          <button type="button" data-dir="right" aria-label="Right">▶</button>
+        </div>
+        <button type="button" id="touchActionBtn" class="touch-action primary-btn hidden">Action</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="games-upgrade.js" defer></script>
+</body>
+</html>
