@@ -1,6 +1,195 @@
 (() => {
   "use strict";
 
+  const TRANSLATIONS = {
+    en: {
+      dir: "ltr",
+      title: "Arcade Vault",
+      subtitle: "Interactive Puzzle, Arcade, Racing & Platform Suite",
+      diffLabel: "Difficulty",
+      easy: "Easy",
+      medium: "Medium",
+      hard: "Hard",
+      langLabel: "Lang",
+      guest: "Guest",
+      signedInPrefix: "Signed in: ",
+      loginSignup: "Log In / Sign Up",
+      signOut: "Sign Out",
+      soundOn: "Sound: ON",
+      soundOff: "Sound: OFF",
+      eyebrow: "16 Built-In Mini-Games · Local Save",
+      heroTitle: "Pick a game, chase high scores, and unlock higher levels.",
+      heroDesc: "Switch difficulty anytime, filter by genre or favorites, and play smoothly on desktop or touch screens.",
+      totalBest: "Total Best",
+      gamesPlayed: "Games Played",
+      favoritesLabel: "Favorites",
+      surpriseMe: "Surprise Me",
+      allGames: "All Games",
+      catFavorites: "Favorites",
+      catPuzzle: "Puzzle",
+      catArcade: "Arcade",
+      catRacing: "Racing",
+      catPlatform: "Platform",
+      searchPlaceholder: "Search games...",
+      playNow: "Play Now",
+      leaderboardEyebrow: "Local Hall of Fame",
+      leaderboardTitle: "Leaderboard — Top Runs",
+      allGamesOpt: "All Games",
+      clearBoard: "Clear Board",
+      colRank: "#",
+      colGame: "Game",
+      colMode: "Mode",
+      colDiff: "Diff",
+      colScore: "Score",
+      backToMenu: "← All Games",
+      scoreLabel: "Score",
+      bestLabel: "Best",
+      pauseBtn: "Pause",
+      resumeBtn: "Resume",
+      restartBtn: "Restart",
+      howToPlayBtn: "How to Play",
+      howToPlayHeading: "How to Play:",
+      modeLabel: "Mode",
+      modeStandard: "Standard",
+      modeMarathon: "Marathon",
+      modeInfinite: "Infinite",
+      mode1v1: "1v1 Local",
+      streakPrefix: "Streak: ",
+      authModalTitle: "Account Access",
+      tabLogin: "Log In",
+      tabSignup: "Sign Up",
+      usernameLabel: "Username",
+      usernamePlaceholder: "e.g. player_one",
+      passwordLabel: "Password / PIN",
+      passwordPlaceholder: "At least 4 characters",
+      cancelBtn: "Cancel"
+    },
+    ar: {
+      dir: "rtl",
+      title: "أركيد فولت",
+      subtitle: "مجموعة ألعاب الألغاز والأركيد والسباق والمنصات",
+      diffLabel: "الصعوبة",
+      easy: "سهل",
+      medium: "متوسط",
+      hard: "صعب",
+      langLabel: "اللغة",
+      guest: "زائر",
+      signedInPrefix: "تم الدخول: ",
+      loginSignup: "دخول / إنشاء حساب",
+      signOut: "خروج",
+      soundOn: "الصوت: تشغيل",
+      soundOff: "الصوت: إيقاف",
+      eyebrow: "16 لعبة مصغّرة · حفظ محلي",
+      heroTitle: "اختر لعبة، حقق أعلى النقاط، وافتح مراحل جديدة.",
+      heroDesc: "غيّر مستوى الصعوبة في أي وقت، وصفّ حسب النوع أو المفضلة، والعب بسلاسة على الحاسوب أو اللمس.",
+      totalBest: "أعلى مجموع",
+      gamesPlayed: "مرات اللعب",
+      favoritesLabel: "المفضلة",
+      surpriseMe: "فاجئني",
+      allGames: "كل الألعاب",
+      catFavorites: "المفضلة",
+      catPuzzle: "ألغاز",
+      catArcade: "أركيد",
+      catRacing: "سباق",
+      catPlatform: "منصات",
+      searchPlaceholder: "ابحث عن لعبة...",
+      playNow: "العب الآن",
+      leaderboardEyebrow: "لوحة الصدارة المحلية",
+      leaderboardTitle: "المتصدرون — أفضل الجولات",
+      allGamesOpt: "كل الألعاب",
+      clearBoard: "مسح اللوحة",
+      colRank: "#",
+      colGame: "اللعبة",
+      colMode: "الوضع",
+      colDiff: "الصعوبة",
+      colScore: "النقاط",
+      backToMenu: "→ كل الألعاب",
+      scoreLabel: "النقاط",
+      bestLabel: "الأفضل",
+      pauseBtn: "إيقاف مؤقت",
+      resumeBtn: "استئناف",
+      restartBtn: "إعادة",
+      howToPlayBtn: "طريقة اللعب",
+      howToPlayHeading: "طريقة اللعب:",
+      modeLabel: "الوضع",
+      modeStandard: "عادي",
+      modeMarathon: "ماراثون",
+      modeInfinite: "لانهائي",
+      mode1v1: "لاعبان محلي",
+      streakPrefix: "السلسلة: ",
+      authModalTitle: "الدخول إلى الحساب",
+      tabLogin: "تسجيل الدخول",
+      tabSignup: "إنشاء حساب",
+      usernameLabel: "اسم المستخدم",
+      usernamePlaceholder: "مثال: player_one",
+      passwordLabel: "كلمة المرور / الرمز",
+      passwordPlaceholder: "4 أحرف على الأقل",
+      cancelBtn: "إلغاء"
+    },
+    fr: {
+      dir: "ltr",
+      title: "Arcade Vault",
+      subtitle: "Suite de Mini-Jeux : Réflexion, Arcade, Course & Plateforme",
+      diffLabel: "Difficulté",
+      easy: "Facile",
+      medium: "Moyen",
+      hard: "Difficile",
+      langLabel: "Langue",
+      guest: "Invité",
+      signedInPrefix: "Connecté : ",
+      loginSignup: "Connexion / Inscription",
+      signOut: "Déconnexion",
+      soundOn: "Son : ACTIVÉ",
+      soundOff: "Son : DÉSACTIVÉ",
+      eyebrow: "16 Mini-Jeux Intégrés · Sauvegarde Locale",
+      heroTitle: "Choisissez un jeu, visez les records et débloquez des niveaux.",
+      heroDesc: "Changez la difficulté à tout moment, filtrez par genre ou favoris et jouez au clavier ou au tactile.",
+      totalBest: "Meilleur Total",
+      gamesPlayed: "Parties Jouées",
+      favoritesLabel: "Favoris",
+      surpriseMe: "Surprends-moi",
+      allGames: "Tous les Jeux",
+      catFavorites: "Favoris",
+      catPuzzle: "Réflexion",
+      catArcade: "Arcade",
+      catRacing: "Course",
+      catPlatform: "Plateforme",
+      searchPlaceholder: "Rechercher un jeu...",
+      playNow: "Jouer",
+      leaderboardEyebrow: "Classement Local",
+      leaderboardTitle: "Classement — Meilleures Parties",
+      allGamesOpt: "Tous les Jeux",
+      clearBoard: "Effacer",
+      colRank: "#",
+      colGame: "Jeu",
+      colMode: "Mode",
+      colDiff: "Diff.",
+      colScore: "Score",
+      backToMenu: "← Tous les Jeux",
+      scoreLabel: "Score",
+      bestLabel: "Record",
+      pauseBtn: "Pause",
+      resumeBtn: "Reprendre",
+      restartBtn: "Recommencer",
+      howToPlayBtn: "Règles du Jeu",
+      howToPlayHeading: "Règles du Jeu :",
+      modeLabel: "Mode",
+      modeStandard: "Standard",
+      modeMarathon: "Marathon",
+      modeInfinite: "Infini",
+      mode1v1: "1v1 Local",
+      streakPrefix: "Série : ",
+      authModalTitle: "Accès au Compte",
+      tabLogin: "Connexion",
+      tabSignup: "Inscription",
+      usernameLabel: "Nom d'utilisateur",
+      usernamePlaceholder: "ex. player_one",
+      passwordLabel: "Mot de passe / PIN",
+      passwordPlaceholder: "Au moins 4 caractères",
+      cancelBtn: "Annuler"
+    }
+  };
+
   const DIFFICULTY_SETTINGS = {
     easy: {
       label: "Easy",
@@ -34,9 +223,93 @@
     }
   };
 
+  class AccountManager {
+    constructor(storageKey = "arcadeVaultAccounts_v1") {
+      this.storageKey = storageKey;
+      this.state = this._load();
+    }
+
+    _defaults() {
+      return {
+        currentUser: null,
+        users: {}
+      };
+    }
+
+    _load() {
+      try {
+        const raw = localStorage.getItem(this.storageKey);
+        return raw ? { ...this._defaults(), ...JSON.parse(raw) } : this._defaults();
+      } catch {
+        return this._defaults();
+      }
+    }
+
+    _save() {
+      try {
+        localStorage.setItem(this.storageKey, JSON.stringify(this.state));
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    getCurrentUser() {
+      return this.state.currentUser;
+    }
+
+    signUp(username, password) {
+      const cleanName = (username || "").trim();
+      const cleanPass = String(password || "");
+      if (cleanName.length < 2) {
+        return { ok: false, error: "Username must be at least 2 characters." };
+      }
+      if (cleanPass.length < 4) {
+        return { ok: false, error: "Password / PIN must be at least 4 characters." };
+      }
+      const key = cleanName.toLowerCase();
+      if (this.state.users[key]) {
+        return { ok: false, error: "That username is already taken. Try logging in." };
+      }
+      this.state.users[key] = {
+        username: cleanName,
+        password: cleanPass,
+        createdAt: Date.now()
+      };
+      this.state.currentUser = cleanName;
+      this._save();
+      return { ok: true, username: cleanName };
+    }
+
+    logIn(username, password) {
+      const cleanName = (username || "").trim();
+      const cleanPass = String(password || "");
+      const key = cleanName.toLowerCase();
+      const acct = this.state.users[key];
+      if (!acct || acct.password !== cleanPass) {
+        return { ok: false, error: "Invalid username or password." };
+      }
+      this.state.currentUser = acct.username;
+      this._save();
+      return { ok: true, username: acct.username };
+    }
+
+    signOut() {
+      this.state.currentUser = null;
+      this._save();
+    }
+  }
+
   class ProgressStore {
-    constructor(key = "miniGamesHubComplete_v1") {
-      this.key = key;
+    constructor(baseKey = "miniGamesHubComplete_v1", username = null) {
+      this.baseKey = baseKey;
+      this.username = username;
+      this.key = username ? `${baseKey}__user_${username.toLowerCase()}` : baseKey;
+      this.data = this._load();
+    }
+
+    setUser(username) {
+      this.username = username;
+      this.key = username ? `${this.baseKey}__user_${username.toLowerCase()}` : this.baseKey;
       this.data = this._load();
     }
 
@@ -45,7 +318,8 @@
         difficulty: "medium",
         soundEnabled: true,
         favorites: [],
-        games: {}
+        games: {},
+        leaderboard: []
       };
     }
 
@@ -104,15 +378,33 @@
       this._save();
     }
 
-    recordResult(gameId, { score = 0, won = false, nextLevel = null }) {
+    recordResult(gameId, { score = 0, won = false, nextLevel = null, mode = "standard", difficulty = "medium", gameTitle = "", isFinal = false }) {
       const s = this.getStats(gameId);
       if (score > s.highScore) s.highScore = score;
       if (won) s.completed += 1;
       if (typeof nextLevel === "number" && nextLevel > s.unlockedLevel) {
         s.unlockedLevel = nextLevel;
       }
+      if (isFinal && score > 0) {
+        if (!Array.isArray(this.data.leaderboard)) this.data.leaderboard = [];
+        this.data.leaderboard.push({
+          gameId,
+          gameTitle: gameTitle || gameId,
+          mode,
+          difficulty,
+          score,
+          at: Date.now()
+        });
+        this.data.leaderboard.sort((a, b) => b.score - a.score || b.at - a.at);
+        this.data.leaderboard = this.data.leaderboard.slice(0, 60);
+      }
       this._save();
       return s;
+    }
+
+    clearLeaderboard() {
+      this.data.leaderboard = [];
+      this._save();
     }
   }
 
@@ -122,23 +414,84 @@
       this.ctx = null;
     }
 
-    beep(freq = 440, duration = 0.09, type = "sine") {
-      if (!this.store.data.soundEnabled) return;
+    _ensureCtx() {
+      if (!this.store.data.soundEnabled) return null;
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
+      if (!AudioCtx) return null;
       if (!this.ctx) this.ctx = new AudioCtx();
       if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+      return this.ctx;
+    }
 
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
+    beep(freq = 440, duration = 0.09, type = "sine", slideTo = null, vol = 0.065) {
+      const ctx = this._ensureCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
       osc.type = type;
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.06, this.ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo && slideTo > 0) {
+        osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+      }
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
       osc.connect(gain);
-      gain.connect(this.ctx.destination);
-      osc.start();
-      osc.stop(this.ctx.currentTime + duration);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.01);
+    }
+
+    playNotes(notes = [], spacing = 0.075, type = "triangle", vol = 0.06) {
+      const ctx = this._ensureCtx();
+      if (!ctx || !notes.length) return;
+      const start = ctx.currentTime;
+      notes.forEach((freq, idx) => {
+        const t = start + idx * spacing;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(vol, t);
+        gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.14);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.15);
+      });
+    }
+
+    jump() {
+      this.beep(280, 0.14, "sine", 620, 0.075);
+    }
+
+    laser() {
+      this.beep(920, 0.08, "sawtooth", 260, 0.045);
+    }
+
+    hit() {
+      this.beep(190, 0.18, "sawtooth", 68, 0.085);
+    }
+
+    score(pts = 20) {
+      const base = pts >= 50 ? 640 : 520;
+      this.beep(base, 0.08, "triangle", base * 1.25, 0.06);
+    }
+
+    merge() {
+      this.playNotes([440, 587.33], 0.055, "sine", 0.065);
+    }
+
+    stageClear() {
+      this.playNotes([523.25, 659.25, 783.99, 1046.5], 0.075, "triangle", 0.07);
+    }
+
+    victory() {
+      this.playNotes([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.085, "triangle", 0.075);
+    }
+
+    gameOver() {
+      this.playNotes([349.23, 311.13, 261.63, 196.0], 0.11, "sawtooth", 0.065);
     }
   }
 
@@ -212,14 +565,41 @@
       }
     }
 
-    addPoints(pts) {
+    addPoints(pts, opts = {}) {
       if (this.state !== "playing" || pts <= 0) return;
-      this.score += Math.round(pts * this.diff().scoreMultiplier);
+      const gained = Math.round(pts * this.diff().scoreMultiplier);
+      this.score += gained;
       this.ui.setScore(this.score);
+      if (this.ui.spawnPopup) {
+        this.ui.spawnPopup(`+${gained}`, opts.tone || "accent");
+      }
+    }
+
+    isInfinite() {
+      return Boolean(this.ui.getMode && this.ui.getMode() === "infinite");
+    }
+
+    isLocal1v1() {
+      return Boolean(this.ui.isLocal1v1 && this.ui.isLocal1v1());
     }
 
     isMarathon() {
-      return Boolean(this.ui.getMode && this.ui.getMode() === "marathon");
+      const m = this.ui.getMode && this.ui.getMode();
+      return m === "marathon" || m === "infinite";
+    }
+
+    startLevel() {
+      const savedLv = this.store.getStats(this.id).unlockedLevel || 1;
+      return Math.max(1, savedLv);
+    }
+
+    advanceLevel(nextLv, msg) {
+      this.store.recordResult(this.id, { score: this.score, won: false, nextLevel: nextLv });
+      this.sound.stageClear();
+      this.ui.setExtraHud(msg);
+      if (this.ui.spawnPopup) {
+        this.ui.spawnPopup(`STAGE ${nextLv}`, "gold");
+      }
     }
 
     start() {
@@ -258,9 +638,19 @@
       this.state = won ? "victory" : "gameover";
       this.stopRAF();
       this.clearTimers();
-      const stats = this.store.recordResult(this.id, { score: this.score, won, nextLevel });
+      const currentMode = this.ui.getMode ? this.ui.getMode() : "standard";
+      const stats = this.store.recordResult(this.id, {
+        score: this.score,
+        won,
+        nextLevel,
+        mode: currentMode,
+        difficulty: this.store.data.difficulty,
+        gameTitle: this.title,
+        isFinal: true
+      });
       this.ui.setBest(stats.highScore);
-      this.sound.beep(won ? 660 : 200, 0.22, won ? "triangle" : "sawtooth");
+      if (won) this.sound.victory();
+      else this.sound.gameOver();
       this.ui.showOverlay(
         won ? "Victory!" : "Game Over",
         `${message} Final Score: ${this.score}`,
@@ -327,12 +717,13 @@
     }
 
     onStart() {
+      this.level = this.startLevel();
       this.mistakes = 0;
       this.selected = null;
       this.generatePuzzle();
       this.render();
       this.bindEvents();
-      this.ui.setExtraHud("Mistakes: 0");
+      this.ui.setExtraHud(`Stage ${this.level} | Mistakes: 0`);
     }
 
     generatePuzzle() {
@@ -342,7 +733,7 @@
       digits.forEach((d, idx) => { map[d] = perm[idx]; });
       this.solution = BASE_SUDOKU.map((row) => row.map((v) => map[v]));
 
-      const clues = this.diff().sudokuClues;
+      const clues = Math.max(22, this.diff().sudokuClues - (this.level - 1) * 2);
       const positions = Array.from({ length: 81 }, (_, i) => i).sort(() => Math.random() - 0.5);
       const keepSet = new Set(positions.slice(0, clues));
 
@@ -382,7 +773,7 @@
           this.sound.beep(560, 0.07);
         } else {
           this.mistakes += 1;
-          this.ui.setExtraHud(`Mistakes: ${this.mistakes}`);
+          this.ui.setExtraHud(`Stage ${this.level} | Mistakes: ${this.mistakes}`);
           this.sound.beep(220, 0.12, "sawtooth");
         }
       }
@@ -398,7 +789,7 @@
         }
       }
       this.addPoints(250);
-      this.finish({ won: true, message: "Puzzle solved cleanly!" });
+      this.finish({ won: true, message: `Stage ${this.level} solved cleanly! Stage ${this.level + 1} unlocked!`, nextLevel: this.level + 1 });
     }
 
     bindEvents() {
@@ -469,27 +860,18 @@
         title: "Memory Cards",
         instructions: "Click two cards to reveal their symbols. Match all pairs before running out of attempts."
       });
-      this.symbols = ["🚀", "🎯", "💎", "🔥", "⚡", "🍀", "🎸", " crown".trim()];
+      this.allSymbols = ["🚀", "🎯", "💎", "🔥", "⚡", "🍀", "🎸", "👑", "🛸", "🐉", "🌟", "🎲"];
       this.cards = [];
       this.flipped = [];
       this.attempts = 0;
       this.maxAttempts = 24;
       this.locked = false;
+      this.level = 1;
     }
 
     onStart() {
-      const limits = { easy: 32, medium: 24, hard: 18 };
-      this.maxAttempts = limits[this.store.data.difficulty] || 24;
-      this.attempts = 0;
-      this.flipped = [];
-      this.locked = false;
-
-      const deck = [...this.symbols, ...this.symbols]
-        .sort(() => Math.random() - 0.5)
-        .map((sym, idx) => ({ id: idx, sym, matched: false }));
-      this.cards = deck;
-      this.ui.setExtraHud(`Attempts: 0/${this.maxAttempts}`);
-      this.render();
+      this.level = this.startLevel();
+      this.setupStage(this.level);
 
       this.on(this.mountEl, "click", (e) => {
         if (this.state !== "playing" || this.locked) return;
@@ -497,6 +879,22 @@
         if (!btn) return;
         this.flipCard(Number(btn.dataset.card));
       });
+    }
+
+    setupStage(lvl) {
+      const pairCount = Math.min(12, 6 + (lvl - 1) * 2);
+      const activeSyms = this.allSymbols.slice(0, pairCount);
+      const mult = { easy: 2.3, medium: 1.8, hard: 1.4 }[this.store.data.difficulty] || 1.8;
+      this.maxAttempts = Math.round(pairCount * mult);
+      this.attempts = 0;
+      this.flipped = [];
+      this.locked = false;
+
+      this.cards = [...activeSyms, ...activeSyms]
+        .sort(() => Math.random() - 0.5)
+        .map((sym, idx) => ({ id: idx, sym, matched: false }));
+      this.ui.setExtraHud(`Stage ${lvl} | Attempts: 0/${this.maxAttempts}`);
+      this.render();
     }
 
     flipCard(idx) {
@@ -509,7 +907,7 @@
 
       if (this.flipped.length === 2) {
         this.attempts += 1;
-        this.ui.setExtraHud(`Attempts: ${this.attempts}/${this.maxAttempts}`);
+        this.ui.setExtraHud(`Stage ${this.level} | Attempts: ${this.attempts}/${this.maxAttempts}`);
         const [a, b] = this.flipped;
         if (this.cards[a].sym === this.cards[b].sym) {
           this.cards[a].matched = true;
@@ -522,7 +920,14 @@
           if (this.cards.every((c) => c.matched)) {
             const bonus = Math.max(0, (this.maxAttempts - this.attempts) * 15);
             this.addPoints(bonus);
-            this.finish({ won: true, message: `Matched all pairs in ${this.attempts} attempts!` });
+            if (this.level < 4 || this.isMarathon()) {
+              this.level += 1;
+              this.advanceLevel(this.level, `Stage ${this.level} unlocked!`);
+              this.locked = true;
+              this.setTimeoutSafe(() => this.setupStage(this.level), 650);
+            } else {
+              this.finish({ won: true, message: `Cleared all 4 Memory stages!`, nextLevel: this.level + 1 });
+            }
           }
         } else {
           this.locked = true;
@@ -576,7 +981,15 @@
     }
 
     onStart() {
+      this.round = 1;
+      this.maxRounds = this.isMarathon() ? 99 : 5;
+      this.wins = 0;
+      this.losses = 0;
+      this.p1Wins = 0;
+      this.p2Wins = 0;
+      this.currentTurn = this.human;
       this.board = Array(9).fill(null);
+      this.updateTttHud();
       this.render();
       this.on(this.mountEl, "click", (e) => {
         const cell = e.target.closest("[data-cell]");
@@ -585,8 +998,33 @@
       });
     }
 
+    updateTttHud() {
+      const cap = this.isMarathon() ? "∞" : this.maxRounds;
+      if (this.isLocal1v1()) {
+        this.ui.setExtraHud(`1v1 R${this.round}/${cap} | Turn: ${this.currentTurn} | X:${this.p1Wins} O:${this.p2Wins}`);
+      } else {
+        this.ui.setExtraHud(`Round ${this.round}/${cap} | W:${this.wins} L:${this.losses}`);
+      }
+    }
+
     makeMove(idx) {
       if (idx < 0 || idx > 8 || this.board[idx] !== null) return;
+
+      if (this.isLocal1v1()) {
+        const mark = this.currentTurn;
+        this.board[idx] = mark;
+        this.sound.beep(mark === "X" ? 560 : 420, 0.07, mark === "X" ? "sine" : "triangle");
+        const res = this.checkOutcome(this.board);
+        if (res) {
+          this.render();
+          return this.resolve(res);
+        }
+        this.currentTurn = mark === "X" ? "O" : "X";
+        this.updateTttHud();
+        this.render();
+        return;
+      }
+
       this.board[idx] = this.human;
       this.sound.beep(520, 0.07);
       this.render();
@@ -640,15 +1078,64 @@
         const el = this.mountEl.querySelector(`[data-cell="${i}"]`);
         if (el) el.classList.add("is-winning-cell");
       });
-      if (winner === this.human) {
-        this.addPoints(100);
-        this.finish({ won: true, message: "You beat the AI!" });
-      } else if (winner === this.ai) {
-        this.finish({ won: false, message: "AI won this round." });
-      } else {
-        this.addPoints(25);
-        this.finish({ won: true, message: "Draw game! +25 bonus." });
+      if (this.isLocal1v1()) {
+        if (winner === "X") {
+          this.p1Wins += 1;
+          this.addPoints(100);
+          this.sound.beep(660, 0.1, "triangle");
+        } else if (winner === "O") {
+          this.p2Wins += 1;
+          this.addPoints(100);
+          this.sound.beep(540, 0.1, "triangle");
+        } else {
+          this.addPoints(30);
+        }
+
+        if (!this.isMarathon() && this.round >= this.maxRounds) {
+          const champ = this.p1Wins === this.p2Wins ? "Tie Series!" : (this.p1Wins > this.p2Wins ? "Player X Wins!" : "Player O Wins!");
+          return this.finish({
+            won: this.p1Wins >= this.p2Wins,
+            message: `${champ} (${this.p1Wins} - ${this.p2Wins})`,
+            nextLevel: this.startLevel() + 1
+          });
+        }
+
+        this.round += 1;
+        this.currentTurn = this.round % 2 === 1 ? "X" : "O";
+        this.updateTttHud();
+        this.setTimeoutSafe(() => {
+          this.board = Array(9).fill(null);
+          this.render();
+        }, 650);
+        return;
       }
+
+      if (winner === this.human) {
+        this.wins += 1;
+        this.addPoints(100);
+        this.sound.beep(660, 0.1, "triangle");
+      } else if (winner === this.ai) {
+        this.losses += 1;
+        this.sound.beep(220, 0.12, "sawtooth");
+      } else {
+        this.addPoints(30);
+      }
+
+      if (!this.isMarathon() && this.round >= this.maxRounds) {
+        const seriesWon = this.wins >= this.losses;
+        return this.finish({
+          won: seriesWon,
+          message: `Series finished (${this.wins}W - ${this.losses}L)!`,
+          nextLevel: seriesWon ? this.startLevel() + 1 : null
+        });
+      }
+
+      this.round += 1;
+      this.updateTttHud();
+      this.setTimeoutSafe(() => {
+        this.board = Array(9).fill(null);
+        this.render();
+      }, 650);
     }
 
     render() {
@@ -681,9 +1168,12 @@
 
     onStart() {
       this.won = false;
+      this.stage = 1;
+      this.milestones = [256, 512, 1024, 2048, 4096];
       this.grid = Array.from({ length: 4 }, () => Array(4).fill(0));
       this.spawn();
       this.spawn();
+      this.ui.setExtraHud(`Stage ${this.stage}/5 | Goal: ${this.milestones[0]}`);
       this.render();
 
       this.on(window, "keydown", (e) => {
@@ -726,7 +1216,7 @@
           const val = nz[i] * 2;
           out.push(val);
           gained += val;
-          if (val >= 2048) this.won = true;
+          const goal = this.milestones[Math.min(this.stage - 1, this.milestones.length - 1)]; if (val >= goal) { if (this.stage < this.milestones.length) { this.stage += 1; this.addPoints(150); this.advanceLevel(this.stage, `Stage ${this.stage}/5 | Goal: ${this.milestones[this.stage - 1]}`); } else { this.won = true; } }
           i++;
         } else {
           out.push(nz[i]);
@@ -813,11 +1303,8 @@
     }
 
     onStart() {
-      this.mines = this.diff().minesCount;
-      this.flagMode = false;
-      this.initBoard();
-      this.render();
-      this.updateHud();
+      this.stage = this.startLevel();
+      this.setupStage(this.stage);
 
       this.on(this.mountEl, "click", (e) => {
         if (this.state !== "playing") return;
@@ -840,6 +1327,16 @@
         const [r, c] = cell.dataset.rc.split(",").map(Number);
         this.toggleFlag(r, c);
       });
+    }
+
+    setupStage(st) {
+      this.rows = Math.min(11, 7 + st);
+      this.cols = Math.min(11, 7 + st);
+      this.mines = this.diff().minesCount + (st - 1) * 3;
+      this.flagMode = false;
+      this.initBoard();
+      this.render();
+      this.updateHud();
     }
 
     initBoard() {
@@ -919,8 +1416,14 @@
 
       this.render();
       if (this.checkWin()) {
-        this.addPoints(150);
-        this.finish({ won: true, message: "All safe squares cleared!" });
+        this.addPoints(150 * this.stage);
+        if (this.stage < 4 || this.isMarathon()) {
+          this.stage += 1;
+          this.advanceLevel(this.stage, `Stage ${this.stage} unlocked!`);
+          this.setTimeoutSafe(() => this.setupStage(this.stage), 650);
+        } else {
+          this.finish({ won: true, message: "Cleared all 4 Minesweeper stages!", nextLevel: this.stage + 1 });
+        }
       }
     }
 
@@ -944,7 +1447,7 @@
     updateHud() {
       let flags = 0;
       for (const row of this.grid) for (const cell of row) if (cell.flagged) flags++;
-      this.ui.setExtraHud(`Mines: ${this.mines} | Flags: ${flags}`);
+      this.ui.setExtraHud(`Stage ${this.stage} | Mines: ${this.mines} | Flags: ${flags}`);
     }
 
     render() {
@@ -1005,12 +1508,11 @@
     onStart() {
       const canvas = createCanvas(this.mountEl, this.size * this.cell, this.size * this.cell);
       this.ctx = canvas.getContext("2d");
-      this.snake = [{ x: 5, y: 10 }, { x: 4, y: 10 }, { x: 3, y: 10 }];
-      this.dir = { x: 1, y: 0 };
-      this.nextDir = { x: 1, y: 0 };
-      this.moveAccum = 0;
-      this.placeFood();
-      this.draw();
+      this.stage = 1;
+      this.eatenInStage = 0;
+      this.targetPerStage = 6;
+      this.walls = [];
+      this.loadSnakeStage(1);
 
       this.on(window, "keydown", (e) => {
         if (this.state !== "playing") return;
@@ -1044,8 +1546,33 @@
       this.nextDir = d;
     }
 
+    loadSnakeStage(st) {
+      this.stage = st;
+      this.eatenInStage = 0;
+      this.snake = [{ x: 5, y: 10 }, { x: 4, y: 10 }, { x: 3, y: 10 }];
+      this.dir = { x: 1, y: 0 };
+      this.nextDir = { x: 1, y: 0 };
+      this.moveAccum = 0;
+      this.walls = [];
+      if (st >= 2) {
+        for (let x = 6; x <= 13; x++) this.walls.push({ x, y: 5 });
+      }
+      if (st >= 3) {
+        for (let x = 6; x <= 13; x++) this.walls.push({ x, y: 14 });
+      }
+      if (st >= 4) {
+        for (let y = 7; y <= 12; y++) {
+          this.walls.push({ x: 3, y });
+          this.walls.push({ x: 16, y });
+        }
+      }
+      this.ui.setExtraHud(`Stage ${this.stage} | Food: 0/${this.targetPerStage}`);
+      this.placeFood();
+      this.draw();
+    }
+
     placeFood() {
-      const occupied = new Set(this.snake.map((s) => `${s.x},${s.y}`));
+      const occupied = new Set([...this.snake, ...this.walls].map((s) => `${s.x},${s.y}`));
       const free = [];
       for (let x = 0; x < this.size; x++) {
         for (let y = 0; y < this.size; y++) {
@@ -1072,14 +1599,26 @@
       if (head.x < 0 || head.x >= this.size || head.y < 0 || head.y >= this.size) {
         return this.finish({ won: false, message: "Crashed into the wall!" });
       }
-      if (this.snake.some((seg) => seg.x === head.x && seg.y === head.y)) {
-        return this.finish({ won: false, message: "Ran into your own tail!" });
+      if (this.snake.some((seg) => seg.x === head.x && seg.y === head.y) || this.walls.some((w) => w.x === head.x && w.y === head.y)) {
+        return this.finish({ won: false, message: "Crashed into an obstacle!" });
       }
 
       this.snake.unshift(head);
       if (head.x === this.food.x && head.y === this.food.y) {
         this.addPoints(20);
+        this.eatenInStage += 1;
         this.sound.beep(620, 0.07, "triangle");
+        if (this.eatenInStage >= this.targetPerStage) {
+          this.addPoints(100);
+          if (this.stage < 5 || this.isMarathon()) {
+            this.advanceLevel(this.stage + 1, `Stage ${this.stage + 1}!`);
+            this.loadSnakeStage(this.stage + 1);
+            return;
+          } else {
+            return this.finish({ won: true, message: "Cleared all 5 Snake stages!", nextLevel: this.stage + 1 });
+          }
+        }
+        this.ui.setExtraHud(`Stage ${this.stage} | Food: ${this.eatenInStage}/${this.targetPerStage}`);
         this.placeFood();
       } else {
         this.snake.pop();
@@ -1089,23 +1628,66 @@
 
     draw() {
       const ctx = this.ctx;
-      ctx.fillStyle = "#020617";
-      ctx.fillRect(0, 0, this.size * this.cell, this.size * this.cell);
+      const wPx = this.size * this.cell;
+      const hPx = this.size * this.cell;
+      const grad = ctx.createLinearGradient(0, 0, 0, hPx);
+      grad.addColorStop(0, "#050d1e");
+      grad.addColorStop(1, "#020617");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, wPx, hPx);
 
-      ctx.fillStyle = "#ef4444";
+      // Subtle arena grid dots
+      ctx.fillStyle = "rgba(148, 163, 184, 0.08)";
+      for (let gx = 0; gx < this.size; gx++) {
+        for (let gy = 0; gy < this.size; gy++) {
+          ctx.fillRect((gx + 0.5) * this.cell - 1, (gy + 0.5) * this.cell - 1, 2, 2);
+        }
+      }
+
+      // Obstacles with beveled look
+      for (const w of this.walls) {
+        ctx.fillStyle = "#334155";
+        ctx.beginPath();
+        ctx.roundRect(w.x * this.cell + 1.5, w.y * this.cell + 1.5, this.cell - 3, this.cell - 3, 5);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+        ctx.stroke();
+      }
+
+      // Pulsing food orb with glow
+      const pulse = 0.85 + Math.sin(performance.now() * 0.008) * 0.15;
+      const fx = (this.food.x + 0.5) * this.cell;
+      const fy = (this.food.y + 0.5) * this.cell;
+      ctx.save();
+      ctx.shadowColor = "#f43f5e";
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = "#fb7185";
       ctx.beginPath();
-      ctx.arc(
-        (this.food.x + 0.5) * this.cell,
-        (this.food.y + 0.5) * this.cell,
-        this.cell * 0.4,
-        0,
-        Math.PI * 2
-      );
+      ctx.arc(fx, fy, this.cell * 0.36 * pulse, 0, Math.PI * 2);
       ctx.fill();
+      ctx.restore();
 
+      // Snake body & head with eyes
       this.snake.forEach((seg, idx) => {
-        ctx.fillStyle = idx === 0 ? "#4ade80" : "#22c55e";
-        ctx.fillRect(seg.x * this.cell + 1, seg.y * this.cell + 1, this.cell - 2, this.cell - 2);
+        const ratio = 1 - idx / Math.max(this.snake.length + 2, 6);
+        ctx.fillStyle = idx === 0 ? "#4ade80" : `rgba(34, 197, 94, ${Math.max(0.45, ratio)})`;
+        ctx.beginPath();
+        ctx.roundRect(seg.x * this.cell + 1.5, seg.y * this.cell + 1.5, this.cell - 3, this.cell - 3, idx === 0 ? 7 : 5);
+        ctx.fill();
+
+        if (idx === 0) {
+          ctx.fillStyle = "#052e16";
+          const cx = (seg.x + 0.5) * this.cell;
+          const cy = (seg.y + 0.5) * this.cell;
+          const ex = this.dir.x * 4;
+          const ey = this.dir.y * 4;
+          const px = -this.dir.y * 3.5;
+          const py = this.dir.x * 3.5;
+          ctx.beginPath();
+          ctx.arc(cx + ex + px, cy + ey + py, 2.2, 0, Math.PI * 2);
+          ctx.arc(cx + ex - px, cy + ey - py, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
       });
     }
   }
@@ -1138,12 +1720,15 @@
       this.vy = 0;
       this.pipes = [];
       this.spawnTimer = 0;
+      this.stage = 1;
+      this.pipesPassed = 0;
+      this.ui.setExtraHud("Stage 1/5 | Pipes: 0/5");
       this.draw();
 
       const flap = () => {
         if (this.state === "playing") {
-          this.vy = -290;
-          this.sound.beep(540, 0.05);
+          this.vy = -295;
+          this.sound.jump();
         }
       };
 
@@ -1164,7 +1749,7 @@
     }
 
     spawnPipe() {
-      const gap = 128;
+      const gap = Math.max(96, 134 - (this.stage - 1) * 8);
       const margin = 55;
       const topHeight = margin + Math.random() * (this.h - gap - margin * 2);
       this.pipes.push({
@@ -1179,7 +1764,7 @@
     update(dt) {
       const mult = this.diff().speedMultiplier;
       const gravity = 820;
-      const pipeSpeed = 155 * mult;
+      const pipeSpeed = (150 + (this.stage - 1) * 18) * mult;
 
       this.vy += gravity * dt;
       this.birdY += this.vy * dt;
@@ -1213,11 +1798,20 @@
 
         if (!p.scored && p.x + p.w < birdX) {
           p.scored = true;
+          this.pipesPassed += 1;
           this.addPoints(20);
           this.sound.beep(680, 0.06, "triangle");
-          if (!this.isMarathon() && this.score >= this.targetScore * this.diff().scoreMultiplier) {
-            this.draw();
-            return this.finish({ won: true, message: "Cleared the obstacle course!" });
+          const newStage = Math.floor(this.pipesPassed / 5) + 1;
+          if (newStage > this.stage) {
+            this.stage = newStage;
+            this.addPoints(80);
+            if (!this.isMarathon() && this.stage > 5) {
+              this.draw();
+              return this.finish({ won: true, message: "Cleared all 5 Flappy stages!", nextLevel: 6 });
+            }
+            this.advanceLevel(this.stage, `Stage ${Math.min(this.stage, 5)}/5 | Pipes: ${this.pipesPassed % 5}/5`);
+          } else {
+            this.ui.setExtraHud(`Stage ${this.stage}/${this.isMarathon() ? "∞" : 5} | Pipes: ${this.pipesPassed % 5}/5`);
           }
         }
       }
@@ -1228,19 +1822,63 @@
 
     draw() {
       const ctx = this.ctx;
-      ctx.fillStyle = "#082f49";
+      const sky = ctx.createLinearGradient(0, 0, 0, this.h);
+      sky.addColorStop(0, "#0c4a6e");
+      sky.addColorStop(0.65, "#0369a1");
+      sky.addColorStop(1, "#0284c7");
+      ctx.fillStyle = sky;
       ctx.fillRect(0, 0, this.w, this.h);
 
-      ctx.fillStyle = "#22c55e";
-      for (const p of this.pipes) {
-        ctx.fillRect(p.x, 0, p.w, p.top);
-        ctx.fillRect(p.x, p.bottomY, p.w, this.h - p.bottomY);
+      // Soft background clouds
+      ctx.fillStyle = "rgba(255, 255, 255, 0.09)";
+      const t = performance.now() * 0.025;
+      for (let i = 0; i < 4; i++) {
+        const cx = ((i * 130 - t) % (this.w + 90) + (this.w + 90)) % (this.w + 90) - 45;
+        const cy = 65 + (i % 2) * 55;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+        ctx.arc(cx + 18, cy + 4, 16, 0, Math.PI * 2);
+        ctx.fill();
       }
 
-      ctx.fillStyle = "#facc15";
+      // Ground strip
+      ctx.fillStyle = "#14532d";
+      ctx.fillRect(0, this.h - 14, this.w, 14);
+
+      // Pipes with caps
+      for (const p of this.pipes) {
+        const pGrad = ctx.createLinearGradient(p.x, 0, p.x + p.w, 0);
+        pGrad.addColorStop(0, "#16a34a");
+        pGrad.addColorStop(0.5, "#4ade80");
+        pGrad.addColorStop(1, "#15803d");
+        ctx.fillStyle = pGrad;
+        ctx.fillRect(p.x, 0, p.w, p.top);
+        ctx.fillRect(p.x - 3, Math.max(0, p.top - 16), p.w + 6, 16);
+        ctx.fillRect(p.x, p.bottomY, p.w, this.h - p.bottomY);
+        ctx.fillRect(p.x - 3, p.bottomY, p.w + 6, 16);
+      }
+
+      // Bird with wing & eye
+      const tilt = Math.max(-0.45, Math.min(0.65, this.vy * 0.0016));
+      ctx.save();
+      ctx.translate(85, this.birdY);
+      ctx.rotate(tilt);
+      ctx.fillStyle = "#fde047";
       ctx.beginPath();
-      ctx.arc(85, this.birdY, 12, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, 14, 11.5, 0, 0, Math.PI * 2);
       ctx.fill();
+      ctx.fillStyle = "#f97316";
+      ctx.beginPath();
+      ctx.moveTo(11, -2);
+      ctx.lineTo(19, 1);
+      ctx.lineTo(11, 5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.arc(5, -3.5, 2.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
   }
 
@@ -1317,7 +1955,7 @@
             y: topOffset + r * (bh + pad),
             w: bw,
             h: bh,
-            hp: lvl >= 2 && r === 0 ? 2 : 1,
+            hp: lvl >= 5 && r <= 1 ? 3 : (lvl >= 2 && r === 0 ? 2 : 1),
             color: colors[r % colors.length]
           });
         }
@@ -1336,7 +1974,7 @@
     }
 
     updateHud() {
-      this.ui.setExtraHud(`Level: ${this.level} | Lives: ${this.lives}`);
+      this.ui.setExtraHud(`Stage ${this.level}/10 | Lives: ${this.lives}`);
     }
 
     update(dt) {
@@ -1408,7 +2046,7 @@
 
       if (this.bricks.every((b) => b.hp <= 0)) {
         this.addPoints(150);
-        const maxLvl = this.isMarathon() ? 99 : 5;
+        const maxLvl = this.isMarathon() ? 99 : 10;
         if (this.level < maxLvl) {
           this.level += 1;
           if (this.isMarathon() && this.level % 2 === 0) this.lives += 1;
@@ -1426,26 +2064,43 @@
 
     draw() {
       const ctx = this.ctx;
-      ctx.fillStyle = "#020617";
+      ctx.fillStyle = "#030712";
       ctx.fillRect(0, 0, this.w, this.h);
 
       for (const b of this.bricks) {
         if (b.hp <= 0) continue;
         ctx.fillStyle = b.color;
-        ctx.fillRect(b.x, b.y, b.w, b.h);
+        ctx.beginPath();
+        ctx.roundRect(b.x, b.y, b.w, b.h, 5);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
+        ctx.fillRect(b.x + 2, b.y + 2, b.w - 4, 4);
         if (b.hp > 1) {
-          ctx.strokeStyle = "#f8fafc";
-          ctx.strokeRect(b.x + 1, b.y + 1, b.w - 2, b.h - 2);
+          ctx.strokeStyle = "rgba(248, 250, 252, 0.7)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(b.x + 1, b.y + 1, b.w - 2, b.h - 2, 5);
+          ctx.stroke();
         }
       }
 
+      ctx.save();
+      ctx.shadowColor = "#38bdf8";
+      ctx.shadowBlur = 10;
       ctx.fillStyle = "#38bdf8";
-      ctx.fillRect(this.paddle.x, this.paddle.y, this.paddle.w, this.paddle.h);
+      ctx.beginPath();
+      ctx.roundRect(this.paddle.x, this.paddle.y, this.paddle.w, this.paddle.h, 6);
+      ctx.fill();
+      ctx.restore();
 
+      ctx.save();
+      ctx.shadowColor = "#ffffff";
+      ctx.shadowBlur = 10;
       ctx.fillStyle = "#f8fafc";
       ctx.beginPath();
       ctx.arc(this.ball.x, this.ball.y, this.ball.r, 0, Math.PI * 2);
       ctx.fill();
+      ctx.restore();
     }
   }
 
@@ -1514,9 +2169,9 @@
     }
 
     shoot() {
-      this.bullets.push({ x: this.player.x, y: this.player.y - 14, vy: -420 });
-      this.fireCooldown = 0.2;
-      this.sound.beep(780, 0.04, "square");
+      this.bullets.push({ x: this.player.x, y: this.player.y - 14, vy: -430 });
+      this.fireCooldown = 0.19;
+      this.sound.laser();
     }
 
     spawnEnemy() {
@@ -1544,7 +2199,7 @@
 
     updateHud() {
       const bossText = this.boss ? ` | Boss HP: ${this.boss.hp}` : "";
-      this.ui.setExtraHud(`HP: ${this.player.hp} | Wave: ${this.wave}${bossText}`);
+      this.ui.setExtraHud(`HP: ${this.player.hp} | Stage ${this.wave}/6${bossText}`);
     }
 
     update(dt) {
@@ -1587,13 +2242,13 @@
               this.kills += 1;
               this.addPoints(30);
               this.sound.beep(520, 0.06, "triangle");
-              if (this.kills === 10 && this.wave === 1) {
-                this.wave = 2;
+              const nextWave = Math.min(6, Math.floor(this.kills / 7) + 1);
+              if (nextWave > this.wave) {
+                this.wave = nextWave;
+                this.addPoints(60);
                 this.updateHud();
-              } else if (this.kills === 20 && this.wave === 2) {
-                this.wave = 3;
-                this.updateHud();
-              } else if (this.kills >= 30 && !this.boss) {
+              }
+              if (this.kills >= 35 && !this.boss) {
                 this.enemies = [];
                 this.spawnBoss();
                 this.updateHud();
@@ -1661,38 +2316,82 @@
       ctx.fillStyle = "#020617";
       ctx.fillRect(0, 0, this.w, this.h);
 
+      // Twinkling starfield
+      const tick = performance.now() * 0.04;
+      ctx.fillStyle = "rgba(226, 232, 240, 0.35)";
+      for (let i = 0; i < 28; i++) {
+        const sx = (i * 73) % this.w;
+        const sy = ((i * 59 + tick) % this.h);
+        ctx.fillRect(sx, sy, 2, 2);
+      }
+
+      // Thruster flame
+      const flameLen = 7 + Math.sin(performance.now() * 0.035) * 4;
+      ctx.fillStyle = "#fb923c";
+      ctx.beginPath();
+      ctx.moveTo(this.player.x - 6, this.player.y + 12);
+      ctx.lineTo(this.player.x, this.player.y + 12 + flameLen);
+      ctx.lineTo(this.player.x + 6, this.player.y + 12);
+      ctx.closePath();
+      ctx.fill();
+
       // Player ship
+      ctx.save();
+      ctx.shadowColor = "#38bdf8";
+      ctx.shadowBlur = 10;
       ctx.fillStyle = "#38bdf8";
       ctx.beginPath();
-      ctx.moveTo(this.player.x, this.player.y - 14);
+      ctx.moveTo(this.player.x, this.player.y - 15);
       ctx.lineTo(this.player.x - 16, this.player.y + 12);
       ctx.lineTo(this.player.x + 16, this.player.y + 12);
       ctx.closePath();
       ctx.fill();
+      ctx.restore();
 
       // Bullets
-      ctx.fillStyle = "#facc15";
+      ctx.fillStyle = "#fde047";
       for (const b of this.bullets) {
-        ctx.fillRect(b.x - 2, b.y - 8, 4, 10);
-      }
-
-      // Enemies
-      ctx.fillStyle = "#f43f5e";
-      for (const e of this.enemies) {
         ctx.beginPath();
-        ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+        ctx.roundRect(b.x - 2, b.y - 9, 4, 11, 2);
         ctx.fill();
       }
 
-      // Boss
+      // Enemies
+      for (const e of this.enemies) {
+        ctx.fillStyle = e.hp > 1 ? "#fb7185" : "#f43f5e";
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.arc(e.x - 4, e.y - 2, 2.2, 0, Math.PI * 2);
+        ctx.arc(e.x + 4, e.y - 2, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Boss with HP bar
       if (this.boss) {
-        ctx.fillStyle = "#a855f7";
-        ctx.fillRect(
+        ctx.save();
+        ctx.shadowColor = "#a855f7";
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = "#9333ea";
+        ctx.beginPath();
+        ctx.roundRect(
           this.boss.x - this.boss.w / 2,
           this.boss.y - this.boss.h / 2,
           this.boss.w,
-          this.boss.h
+          this.boss.h,
+          8
         );
+        ctx.fill();
+        ctx.restore();
+
+        const bw = this.boss.w;
+        const pct = Math.max(0, this.boss.hp / (this.boss.maxHp || 18));
+        ctx.fillStyle = "rgba(15, 23, 42, 0.8)";
+        ctx.fillRect(this.boss.x - bw / 2, this.boss.y - this.boss.h / 2 - 10, bw, 5);
+        ctx.fillStyle = "#22c55e";
+        ctx.fillRect(this.boss.x - bw / 2, this.boss.y - this.boss.h / 2 - 10, bw * pct, 5);
       }
     }
   }
@@ -1758,21 +2457,34 @@
     }
 
     updateHud() {
-      this.ui.setExtraHud(`You ${this.playerScore} - ${this.aiScore} AI`);
+      if (this.isLocal1v1()) {
+        this.ui.setExtraHud(`1v1 | P1(W/S) ${this.playerScore} - ${this.aiScore} P2(↑/↓)`);
+      } else {
+        this.ui.setExtraHud(`Stage ${this.stage || 1}/5 | You ${this.playerScore} - ${this.aiScore} AI`);
+      }
     }
 
     update(dt) {
-      const pSpeed = 300;
-      if (this.keys.has("ArrowUp") || this.keys.has("KeyW")) this.playerY -= pSpeed * dt;
-      if (this.keys.has("ArrowDown") || this.keys.has("KeyS")) this.playerY += pSpeed * dt;
-      this.playerY = Math.max(0, Math.min(this.h - this.paddleH, this.playerY));
+      const pSpeed = 310;
+      if (this.isLocal1v1()) {
+        if (this.keys.has("KeyW")) this.playerY -= pSpeed * dt;
+        if (this.keys.has("KeyS")) this.playerY += pSpeed * dt;
+        if (this.keys.has("ArrowUp")) this.aiY -= pSpeed * dt;
+        if (this.keys.has("ArrowDown")) this.aiY += pSpeed * dt;
+        this.playerY = Math.max(0, Math.min(this.h - this.paddleH, this.playerY));
+        this.aiY = Math.max(0, Math.min(this.h - this.paddleH, this.aiY));
+      } else {
+        if (this.keys.has("ArrowUp") || this.keys.has("KeyW")) this.playerY -= pSpeed * dt;
+        if (this.keys.has("ArrowDown") || this.keys.has("KeyS")) this.playerY += pSpeed * dt;
+        this.playerY = Math.max(0, Math.min(this.h - this.paddleH, this.playerY));
 
-      // AI tracking scaled by difficulty
-      const aiSpeed = (150 + this.diff().aiSmartness * 140) * this.diff().speedMultiplier;
-      const aiCenter = this.aiY + this.paddleH / 2;
-      if (aiCenter < this.ball.y - 8) this.aiY += aiSpeed * dt;
-      else if (aiCenter > this.ball.y + 8) this.aiY -= aiSpeed * dt;
-      this.aiY = Math.max(0, Math.min(this.h - this.paddleH, this.aiY));
+        // AI tracking scaled by difficulty
+        const aiSpeed = (145 + ((this.stage || 1) - 1) * 28 + this.diff().aiSmartness * 130) * this.diff().speedMultiplier;
+        const aiCenter = this.aiY + this.paddleH / 2;
+        if (aiCenter < this.ball.y - 8) this.aiY += aiSpeed * dt;
+        else if (aiCenter > this.ball.y + 8) this.aiY -= aiSpeed * dt;
+        this.aiY = Math.max(0, Math.min(this.h - this.paddleH, this.aiY));
+      }
 
       this.ball.x += this.ball.vx * dt;
       this.ball.y += this.ball.vy * dt;
@@ -1822,7 +2534,7 @@
         this.aiScore += 1;
         this.updateHud();
         this.sound.beep(220, 0.12, "sawtooth");
-        if (!this.isMarathon() && this.aiScore >= 11) {
+        if (!this.isMarathon() && this.aiScore >= 5) {
           this.draw();
           return this.finish({ won: false, message: "AI reached 7 points first!" });
         }
@@ -1832,9 +2544,19 @@
         this.addPoints(40);
         this.updateHud();
         this.sound.beep(660, 0.1, "triangle");
-        if (!this.isMarathon() && this.playerScore >= 11) {
+        if (!this.isMarathon() && this.playerScore >= 5) {
+          this.stage = (this.stage || 1) + 1;
+          if (this.stage <= 5) {
+            this.playerScore = 0;
+            this.aiScore = 0;
+            this.addPoints(120);
+            this.advanceLevel(this.stage, `Stage ${this.stage}/5 | You 0 - 0 AI`);
+            this.resetBall(-1);
+            this.draw();
+            return;
+          }
           this.draw();
-          return this.finish({ won: true, message: "You won the Pong match 11-" + this.aiScore + "!" });
+          return this.finish({ won: true, message: "Won all 5 Pong Championship stages!", nextLevel: 6 });
         }
         this.resetBall(-1);
       }
@@ -1890,7 +2612,7 @@
       this.distance = 0;
       this.lapLength = 2200;
       this.lap = 1;
-      this.maxLaps = 5;
+      this.maxLaps = 8;
       this.keys = new Set();
     }
 
@@ -1941,7 +2663,7 @@
 
     updateHud() {
       const kmh = Math.round(this.car.speed * 0.45);
-      this.ui.setExtraHud(`Lap ${this.lap}/${this.maxLaps} | ${kmh} km/h`);
+      this.ui.setExtraHud(`Stage ${this.lap}/${this.isMarathon() ? "∞" : this.maxLaps} | ${kmh} km/h`);
     }
 
     update(dt) {
@@ -1981,7 +2703,7 @@
       if (!this.isMarathon() && this.distance >= this.lapLength * this.maxLaps) {
         this.addPoints(250);
         this.draw();
-        return this.finish({ won: true, message: "Finished all 5 laps in top form!" });
+        return this.finish({ won: true, message: "Cleared all 8 Racing stages in top form!" });
       }
 
       this.spawnTimer -= dt;
@@ -2134,7 +2856,7 @@
         this.enemies = [
           { x: 305, y: 100, w: 22, h: 20, minX: 300, maxX: 450, vx: 85 * this.diff().speedMultiplier }
         ];
-      } else {
+      } else if (num === 3) {
         this.platforms = [
           { x: 0, y: 315, w: 105, h: 45 },
           { x: 135, y: 268, w: 85, h: 18 },
@@ -2147,6 +2869,50 @@
         this.enemies = [
           { x: 255, y: 200, w: 22, h: 20, minX: 252, maxX: 320, vx: 75 * this.diff().speedMultiplier },
           { x: 360, y: 75, w: 22, h: 20, minX: 355, maxX: 455, vx: 95 * this.diff().speedMultiplier }
+        ];
+      } else if (num === 4) {
+        this.platforms = [
+          { x: 0, y: 320, w: 95, h: 40 },
+          { x: 125, y: 280, w: 75, h: 16 },
+          { x: 230, y: 240, w: 75, h: 16 },
+          { x: 335, y: 200, w: 75, h: 16 },
+          { x: 215, y: 150, w: 85, h: 16 },
+          { x: 95, y: 110, w: 85, h: 16 },
+          { x: 230, y: 82, w: 290, h: 16 }
+        ];
+        this.goal = { x: 480, y: 40, w: 22, h: 42 };
+        this.enemies = [
+          { x: 240, y: 62, w: 22, h: 20, minX: 235, maxX: 360, vx: 100 * this.diff().speedMultiplier },
+          { x: 380, y: 62, w: 22, h: 20, minX: 365, maxX: 465, vx: 110 * this.diff().speedMultiplier }
+        ];
+      } else if (num === 5) {
+        this.platforms = [
+          { x: 0, y: 315, w: 90, h: 45 },
+          { x: 120, y: 265, w: 70, h: 16 },
+          { x: 25, y: 210, w: 75, h: 16 },
+          { x: 145, y: 165, w: 85, h: 16 },
+          { x: 270, y: 135, w: 85, h: 16 },
+          { x: 390, y: 95, w: 130, h: 16 }
+        ];
+        this.goal = { x: 480, y: 53, w: 22, h: 42 };
+        this.enemies = [
+          { x: 150, y: 145, w: 22, h: 20, minX: 145, maxX: 210, vx: 80 * this.diff().speedMultiplier },
+          { x: 275, y: 115, w: 22, h: 20, minX: 272, maxX: 335, vx: 90 * this.diff().speedMultiplier }
+        ];
+      } else {
+        this.platforms = [
+          { x: 0, y: 320, w: 88, h: 40 },
+          { x: 118, y: 275, w: 68, h: 16 },
+          { x: 220, y: 230, w: 68, h: 16 },
+          { x: 325, y: 185, w: 68, h: 16 },
+          { x: 420, y: 140, w: 90, h: 16 },
+          { x: 280, y: 95, w: 105, h: 16 },
+          { x: 410, y: 68, w: 110, h: 16 }
+        ];
+        this.goal = { x: 482, y: 26, w: 22, h: 42 };
+        this.enemies = [
+          { x: 222, y: 210, w: 22, h: 20, minX: 220, maxX: 270, vx: 75 * this.diff().speedMultiplier },
+          { x: 285, y: 75, w: 22, h: 20, minX: 282, maxX: 365, vx: 115 * this.diff().speedMultiplier }
         ];
       }
       this.updateHud();
@@ -2161,7 +2927,7 @@
     }
 
     updateHud() {
-      this.ui.setExtraHud(`Stage ${this.stageNum}/3 | Lives: ${this.lives}`);
+      this.ui.setExtraHud(`Stage ${this.stageNum}/6 | Lives: ${this.lives}`);
     }
 
     loseLife(reason) {
@@ -2247,7 +3013,7 @@
       if (reachGoal) {
         this.addPoints(150);
         this.sound.beep(760, 0.12, "triangle");
-        if (this.stageNum < 3) {
+        if (this.stageNum < 6) {
           this.loadStage(this.stageNum + 1);
         } else {
           this.draw();
@@ -2384,9 +3150,9 @@
 
       if (this.stepIndex >= this.sequence.length) {
         this.addPoints(35);
-        const targetRounds = this.isMarathon() ? 999 : 10;
+        const targetRounds = this.isMarathon() ? 999 : 15;
         if (this.round >= targetRounds) {
-          return this.finish({ won: true, message: "Mastered all 10 Simon rounds!", nextLevel: 2 });
+          return this.finish({ won: true, message: "Mastered all 15 Simon stages!", nextLevel: 2 });
         }
         this.round += 1;
         this.playingPattern = true;
@@ -2481,7 +3247,7 @@
     }
 
     updateHud() {
-      this.ui.setExtraHud(`Matched: ${this.caught} | Lives: ${this.lives}`);
+      const st = Math.floor(this.caught / 8) + 1; this.ui.setExtraHud(`Stage ${st}/${this.isMarathon() ? "∞" : 5} | Orbs: ${this.caught} | Lives: ${this.lives}`);
     }
 
     update(dt) {
@@ -2495,9 +3261,9 @@
           this.addPoints(20);
           this.sound.beep(660, 0.06, "triangle");
           this.updateHud();
-          if (!this.isMarathon() && this.caught >= 30) {
+          if (!this.isMarathon() && this.caught >= 40) {
             this.draw();
-            return this.finish({ won: true, message: "Matched 30 color orbs!", nextLevel: 2 });
+            return this.finish({ won: true, message: "Cleared all 5 Color Dash stages (40 orbs)!", nextLevel: 2 });
           }
           this.spawnOrb();
         } else {
@@ -2560,7 +3326,17 @@
     { word: "ORBIT", hint: "Curved path around a planet" },
     { word: "VICTORY", hint: "Winning the match" },
     { word: "COMBO", hint: "Chained streak bonus" },
-    { word: "LEVEL", hint: "Stage of progression" }
+    { word: "LEVEL", hint: "Stage of progression" },
+    { word: "PLANET", hint: "World orbiting a star" },
+    { word: "LASER", hint: "Focused beam of light" },
+    { word: "MATRIX", hint: "Grid of numbers or cells" },
+    { word: "CIRCUIT", hint: "Closed racing track or path" },
+    { word: "TROPHY", hint: "Prize awarded to a champion" },
+    { word: "GRAVITY", hint: "Force pulling objects downward" },
+    { word: "NEBULA", hint: "Glowing interstellar cloud" },
+    { word: "QUEST", hint: "Heroic mission or adventure" },
+    { word: "CIPHER", hint: "Secret coded message" },
+    { word: "VORTEX", hint: "Spinning whirlpool of energy" }
   ];
 
   class WordScrambleGame extends BaseGame {
@@ -2576,13 +3352,13 @@
       this.letters = []; // { id, char, used }
       this.picked = []; // indices into this.letters
       this.solvedCount = 0;
-      this.goalCount = 6;
+      this.goalCount = 12;
     }
 
     onStart() {
       this.pool = [...SCRAMBLE_WORDS].sort(() => Math.random() - 0.5);
       this.solvedCount = 0;
-      this.goalCount = this.isMarathon() ? 999 : 6;
+      this.goalCount = this.isMarathon() ? 999 : 12;
       this.loadNextWord();
 
       this.on(this.mountEl, "click", (e) => {
@@ -2631,7 +3407,7 @@
       }
       this.letters = scrambled.map((char, id) => ({ id, char, used: false }));
       this.picked = [];
-      this.ui.setExtraHud(`Words: ${this.solvedCount}/${this.isMarathon() ? "∞" : this.goalCount}`);
+      this.ui.setExtraHud(`Stage ${this.solvedCount + 1}/${this.isMarathon() ? "∞" : this.goalCount}`);
       this.render();
     }
 
@@ -2715,10 +3491,303 @@
   }
 
   /* =========================================================================
+     16. PUZZLE: CONNECT 4 (AI + LOCAL 1V1)
+     ========================================================================= */
+  class Connect4Game extends BaseGame {
+    constructor(deps) {
+      super({
+        ...deps,
+        id: "connect-4",
+        title: "Connect 4",
+        instructions: "Click a column (or press 1–7) to drop a disc. Connect 4 horizontally, vertically, or diagonally. Toggle 1v1 Local for 2 players!",
+        controlsConfig: { pad: true, actionLabel: "Drop" }
+      });
+      this.rows = 6;
+      this.cols = 7;
+      this.grid = [];
+      this.p1 = "R";
+      this.p2 = "Y";
+      this.turn = "R";
+      this.aimCol = 3;
+      this.p1Wins = 0;
+      this.p2Wins = 0;
+      this.round = 1;
+      this.maxRounds = 5;
+    }
+
+    onStart() {
+      this.round = 1;
+      this.maxRounds = this.isMarathon() ? 99 : 5;
+      this.p1Wins = 0;
+      this.p2Wins = 0;
+      this.aimCol = 3;
+      this.resetBoard("R");
+      this.bindInputs();
+    }
+
+    resetBoard(starter = "R") {
+      this.grid = Array.from({ length: this.rows }, () => Array(this.cols).fill(null));
+      this.turn = starter;
+      this.winningCells = new Set();
+      this.updateC4Hud();
+      this.render();
+    }
+
+    updateC4Hud() {
+      const cap = this.isMarathon() ? "∞" : this.maxRounds;
+      if (this.isLocal1v1()) {
+        const turnName = this.turn === "R" ? "P1 (Red)" : "P2 (Yellow)";
+        this.ui.setExtraHud(`1v1 R${this.round}/${cap} | ${turnName} | R:${this.p1Wins} Y:${this.p2Wins}`);
+      } else {
+        this.ui.setExtraHud(`R${this.round}/${cap} | You(Red):${this.p1Wins} AI(Yellow):${this.p2Wins}`);
+      }
+    }
+
+    bindInputs() {
+      this.on(this.mountEl, "click", (e) => {
+        if (this.state !== "playing") return;
+        const cell = e.target.closest("[data-c4-col]");
+        if (!cell) return;
+        const col = Number(cell.dataset.c4Col);
+        this.aimCol = col;
+        this.dropInCol(col);
+      });
+
+      this.on(window, "keydown", (e) => {
+        if (this.state !== "playing") return;
+        if (e.key >= "1" && e.key <= "7") {
+          e.preventDefault();
+          const col = Number(e.key) - 1;
+          this.aimCol = col;
+          this.dropInCol(col);
+        } else if (e.code === "ArrowLeft" || e.code === "KeyA") {
+          e.preventDefault();
+          this.aimCol = (this.aimCol + this.cols - 1) % this.cols;
+          this.render();
+        } else if (e.code === "ArrowRight" || e.code === "KeyD") {
+          e.preventDefault();
+          this.aimCol = (this.aimCol + 1) % this.cols;
+          this.render();
+        } else if (e.code === "Space" || e.code === "ArrowDown" || e.code === "KeyS") {
+          e.preventDefault();
+          this.dropInCol(this.aimCol);
+        }
+      });
+    }
+
+    onTouchDir(dir) {
+      if (this.state !== "playing") return;
+      if (dir === "left") {
+        this.aimCol = (this.aimCol + this.cols - 1) % this.cols;
+        this.render();
+      } else if (dir === "right") {
+        this.aimCol = (this.aimCol + 1) % this.cols;
+        this.render();
+      } else if (dir === "down") {
+        this.dropInCol(this.aimCol);
+      }
+    }
+
+    onTouchAction() {
+      if (this.state === "playing") {
+        this.dropInCol(this.aimCol);
+      }
+    }
+
+    findAvailableRow(grid, col) {
+      for (let r = this.rows - 1; r >= 0; r--) {
+        if (grid[r][col] === null) return r;
+      }
+      return -1;
+    }
+
+    checkWinnerOnGrid(grid) {
+      const dirs = [
+        [0, 1],
+        [1, 0],
+        [1, 1],
+        [1, -1]
+      ];
+      for (let r = 0; r < this.rows; r++) {
+        for (let c = 0; c < this.cols; c++) {
+          const p = grid[r][c];
+          if (!p) continue;
+          for (const [dr, dc] of dirs) {
+            const line = [[r, c]];
+            for (let k = 1; k < 4; k++) {
+              const nr = r + dr * k;
+              const nc = c + dc * k;
+              if (nr >= 0 && nr < this.rows && nc >= 0 && nc < this.cols && grid[nr][nc] === p) {
+                line.push([nr, nc]);
+              } else {
+                break;
+              }
+            }
+            if (line.length === 4) return { winner: p, line };
+          }
+        }
+      }
+      const full = grid[0].every((cell) => cell !== null);
+      if (full) return { winner: "draw", line: [] };
+      return null;
+    }
+
+    chooseAiCol() {
+      const validCols = [];
+      for (let c = 0; c < this.cols; c++) {
+        if (this.findAvailableRow(this.grid, c) !== -1) validCols.push(c);
+      }
+      if (!validCols.length) return -1;
+      if (Math.random() > this.diff().aiSmartness) {
+        return validCols[Math.floor(Math.random() * validCols.length)];
+      }
+      // Winning move for AI (Y)
+      for (const c of validCols) {
+        const r = this.findAvailableRow(this.grid, c);
+        const copy = this.grid.map((row) => [...row]);
+        copy[r][c] = this.p2;
+        if (this.checkWinnerOnGrid(copy)?.winner === this.p2) return c;
+      }
+      // Block immediate win for Red (R)
+      for (const c of validCols) {
+        const r = this.findAvailableRow(this.grid, c);
+        const copy = this.grid.map((row) => [...row]);
+        copy[r][c] = this.p1;
+        if (this.checkWinnerOnGrid(copy)?.winner === this.p1) return c;
+      }
+      if (validCols.includes(3)) return 3;
+      return validCols[Math.floor(Math.random() * validCols.length)];
+    }
+
+    dropInCol(col) {
+      if (this.state !== "playing") return;
+      const row = this.findAvailableRow(this.grid, col);
+      if (row === -1) return;
+
+      const disc = this.turn;
+      this.grid[row][col] = disc;
+      this.sound.beep(disc === "R" ? 540 : 410, 0.07, disc === "R" ? "sine" : "triangle");
+
+      const outcome = this.checkWinnerOnGrid(this.grid);
+      if (outcome) {
+        this.winningCells = new Set(outcome.line.map(([r, c]) => `${r},${c}`));
+        this.render();
+        return this.resolveRound(outcome.winner);
+      }
+
+      if (this.isLocal1v1()) {
+        this.turn = disc === "R" ? "Y" : "R";
+        this.updateC4Hud();
+        this.render();
+        return;
+      }
+
+      // Single-player: switch to AI
+      this.turn = this.p2;
+      this.updateC4Hud();
+      this.render();
+
+      const aiCol = this.chooseAiCol();
+      if (aiCol !== -1) {
+        const aiRow = this.findAvailableRow(this.grid, aiCol);
+        if (aiRow !== -1) {
+          this.grid[aiRow][aiCol] = this.p2;
+          this.sound.beep(340, 0.07, "triangle");
+          const aiOutcome = this.checkWinnerOnGrid(this.grid);
+          if (aiOutcome) {
+            this.winningCells = new Set(aiOutcome.line.map(([r, c]) => `${r},${c}`));
+            this.render();
+            return this.resolveRound(aiOutcome.winner);
+          }
+        }
+      }
+      this.turn = this.p1;
+      this.updateC4Hud();
+      this.render();
+    }
+
+    resolveRound(winner) {
+      if (this.isLocal1v1()) {
+        if (winner === "R") {
+          this.p1Wins += 1;
+          this.addPoints(120);
+        } else if (winner === "Y") {
+          this.p2Wins += 1;
+          this.addPoints(120);
+        } else {
+          this.addPoints(40);
+        }
+
+        if (!this.isMarathon() && this.round >= this.maxRounds) {
+          const champ =
+            this.p1Wins === this.p2Wins
+              ? "Tie Series!"
+              : this.p1Wins > this.p2Wins
+              ? "Player 1 (Red) Wins!"
+              : "Player 2 (Yellow) Wins!";
+          return this.finish({
+            won: this.p1Wins >= this.p2Wins,
+            message: `${champ} (${this.p1Wins} - ${this.p2Wins})`,
+            nextLevel: this.startLevel() + 1
+          });
+        }
+
+        this.round += 1;
+        const nextStarter = this.round % 2 === 1 ? "R" : "Y";
+        this.setTimeoutSafe(() => this.resetBoard(nextStarter), 700);
+        return;
+      }
+
+      if (winner === this.p1) {
+        this.p1Wins += 1;
+        this.addPoints(120);
+      } else if (winner === this.p2) {
+        this.p2Wins += 1;
+      } else {
+        this.addPoints(40);
+      }
+
+      if (!this.isMarathon() && this.round >= this.maxRounds) {
+        const wonSeries = this.p1Wins >= this.p2Wins;
+        return this.finish({
+          won: wonSeries,
+          message: `Series finished (${this.p1Wins}W - ${this.p2Wins}L)!`,
+          nextLevel: wonSeries ? this.startLevel() + 1 : null
+        });
+      }
+
+      this.round += 1;
+      this.setTimeoutSafe(() => this.resetBoard("R"), 700);
+    }
+
+    render() {
+      let cellsHtml = "";
+      for (let r = 0; r < this.rows; r++) {
+        for (let c = 0; c < this.cols; c++) {
+          const v = this.grid[r][c];
+          const isWin = this.winningCells && this.winningCells.has(`${r},${c}`);
+          const isAim = c === this.aimCol;
+          const discClass = v === "R" ? "disc-red" : v === "Y" ? "disc-yellow" : "";
+          cellsHtml += `<button type="button" class="c4-cell ${isAim ? "aim-col" : ""} ${isWin ? "win-cell" : ""}" data-c4-col="${c}" ${
+            this.state !== "playing" ? "disabled" : ""
+          }><span class="c4-disc ${discClass}"></span></button>`;
+        }
+      }
+
+      this.mountEl.innerHTML = `
+        <div class="c4-wrap">
+          <div class="c4-board">${cellsHtml}</div>
+        </div>
+      `;
+    }
+  }
+
+  /* =========================================================================
      HUB CONTROLLER
      ========================================================================= */
   function initHub() {
-    const store = new ProgressStore();
+    const accounts = new AccountManager();
+    const store = new ProgressStore("miniGamesHubComplete_v1", accounts.getCurrentUser());
     const sound = new SoundFX(store);
 
     const catalogEl = document.getElementById("gamesCatalog");
@@ -2752,6 +3821,14 @@
     const randomGameBtn = document.getElementById("randomGameBtn");
     const streakBadgeEl = document.getElementById("streakBadge");
     let sessionMode = "standard";
+    let local1v1Enabled = false;
+    const local1v1Btn = document.getElementById("local1v1Btn");
+    local1v1Btn?.addEventListener("click", () => {
+      local1v1Enabled = !local1v1Enabled;
+      local1v1Btn.classList.toggle("is-active", local1v1Enabled);
+      local1v1Btn.setAttribute("data-1v1", local1v1Enabled ? "on" : "off");
+      if (activeGame) activeGame.restart();
+    });
     let winStreak = 0;
     const syncStreakUI = () => {
       if (streakBadgeEl) streakBadgeEl.textContent = `Streak: ${winStreak}`;
@@ -2762,11 +3839,263 @@
 
     if (!catalogEl || !stageEl || !mountEl) return;
 
+    const authStatusBadge = document.getElementById("authStatusBadge");
+    const openAuthBtn = document.getElementById("openAuthBtn");
+    const signOutBtn = document.getElementById("signOutBtn");
+    const authModal = document.getElementById("authModal");
+    const closeAuthBtn = document.getElementById("closeAuthBtn");
+    const authCancelBtn = document.getElementById("authCancelBtn");
+    const tabLoginBtn = document.getElementById("tabLoginBtn");
+    const tabSignupBtn = document.getElementById("tabSignupBtn");
+    const authForm = document.getElementById("authForm");
+    const authUsername = document.getElementById("authUsername");
+    const authPassword = document.getElementById("authPassword");
+    const authErrorMsg = document.getElementById("authErrorMsg");
+    const authSubmitBtn = document.getElementById("authSubmitBtn");
+    let authMode = "login";
+
+    const syncAuthUI = () => {
+      const user = accounts.getCurrentUser();
+      if (authStatusBadge) {
+        authStatusBadge.textContent = user ? `Signed in: ${user}` : "Guest";
+        authStatusBadge.classList.toggle("is-signed-in", Boolean(user));
+      }
+      if (openAuthBtn) openAuthBtn.classList.toggle("hidden", Boolean(user));
+      if (signOutBtn) signOutBtn.classList.toggle("hidden", !user);
+    };
+
+    const setAuthMode = (mode) => {
+      authMode = mode === "signup" ? "signup" : "login";
+      tabLoginBtn?.classList.toggle("is-active", authMode === "login");
+      tabSignupBtn?.classList.toggle("is-active", authMode === "signup");
+      if (authSubmitBtn) authSubmitBtn.textContent = authMode === "signup" ? "Sign Up" : "Log In";
+      if (authErrorMsg) {
+        authErrorMsg.textContent = "";
+        authErrorMsg.classList.add("hidden");
+      }
+    };
+
+    const closeAuthModal = () => {
+      authModal?.classList.add("hidden");
+      if (authForm) authForm.reset();
+    };
+
+    openAuthBtn?.addEventListener("click", () => {
+      setAuthMode("login");
+      authModal?.classList.remove("hidden");
+      authUsername?.focus();
+    });
+
+    tabLoginBtn?.addEventListener("click", () => setAuthMode("login"));
+    tabSignupBtn?.addEventListener("click", () => setAuthMode("signup"));
+    closeAuthBtn?.addEventListener("click", closeAuthModal);
+    authCancelBtn?.addEventListener("click", closeAuthModal);
+
+    authForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const res =
+        authMode === "signup"
+          ? accounts.signUp(authUsername?.value, authPassword?.value)
+          : accounts.logIn(authUsername?.value, authPassword?.value);
+      if (!res.ok) {
+        if (authErrorMsg) {
+          authErrorMsg.textContent = res.error;
+          authErrorMsg.classList.remove("hidden");
+        }
+        return;
+      }
+      store.setUser(res.username);
+      syncAuthUI();
+
+    const languageGroup = document.getElementById("languageGroup");
+    let currentLang = "en";
+    try {
+      const savedLang = localStorage.getItem("arcadeVaultLang_v1");
+      if (savedLang && TRANSLATIONS[savedLang]) currentLang = savedLang;
+    } catch {}
+
+    const applyLanguage = (lang) => {
+      currentLang = TRANSLATIONS[lang] ? lang : "en";
+      try {
+        localStorage.setItem("arcadeVaultLang_v1", currentLang);
+      } catch {}
+      const t = TRANSLATIONS[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = t.dir;
+
+      languageGroup?.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.lang === currentLang);
+      });
+
+      const h1 = document.querySelector(".hub-header h1");
+      if (h1) h1.textContent = t.title;
+      const sub = document.querySelector(".hub-header .subtitle");
+      if (sub) sub.textContent = t.subtitle;
+
+      const diffLabels = document.querySelectorAll(".control-label");
+      if (diffLabels[0]) diffLabels[0].textContent = t.diffLabel;
+      if (diffLabels[1]) diffLabels[1].textContent = t.langLabel;
+
+      const diffMap = { easy: t.easy, medium: t.medium, hard: t.hard };
+      difficultyGroup?.querySelectorAll("[data-diff]").forEach((btn) => {
+        if (diffMap[btn.dataset.diff]) btn.textContent = diffMap[btn.dataset.diff];
+      });
+
+      if (openAuthBtn) openAuthBtn.textContent = t.loginSignup;
+      if (signOutBtn) signOutBtn.textContent = t.signOut;
+
+      const heroEyebrow = document.querySelector(".hero-eyebrow");
+      if (heroEyebrow) heroEyebrow.textContent = t.eyebrow;
+      const heroH2 = document.querySelector(".hero-copy h2");
+      if (heroH2) heroH2.textContent = t.heroTitle;
+      const heroP = document.querySelector(".hero-copy p");
+      if (heroP) heroP.textContent = t.heroDesc;
+
+      const chipLabels = document.querySelectorAll(".summary-chip .chip-label");
+      if (chipLabels[0]) chipLabels[0].textContent = t.totalBest;
+      if (chipLabels[1]) chipLabels[1].textContent = t.gamesPlayed;
+      if (chipLabels[2]) chipLabels[2].textContent = t.favoritesLabel;
+      if (randomGameBtn) randomGameBtn.textContent = t.surpriseMe;
+
+      const catTextMap = {
+        all: t.allGames,
+        favorites: t.catFavorites,
+        puzzle: t.catPuzzle,
+        arcade: t.catArcade,
+        racing: t.catRacing,
+        platform: t.catPlatform
+      };
+      categoryTabs?.querySelectorAll("[data-cat]").forEach((tab) => {
+        const key = tab.dataset.cat;
+        const badge = tab.querySelector(".count-pill");
+        if (catTextMap[key]) {
+          tab.childNodes[0].textContent = catTextMap[key] + (badge ? " " : "");
+        }
+      });
+
+      if (gameSearchInput) gameSearchInput.placeholder = t.searchPlaceholder;
+      document.querySelectorAll(".play-btn").forEach((b) => { b.textContent = t.playNow; });
+
+      const lbEyebrow = document.querySelector(".leaderboard-header .hero-eyebrow");
+      if (lbEyebrow) lbEyebrow.textContent = t.leaderboardEyebrow;
+      const lbH3 = document.querySelector(".leaderboard-header h3");
+      if (lbH3) lbH3.textContent = t.leaderboardTitle;
+      const allOpt = leaderboardGameFilter?.querySelector('option[value="all"]');
+      if (allOpt) allOpt.textContent = t.allGamesOpt;
+      if (clearLeaderboardBtn) clearLeaderboardBtn.textContent = t.clearBoard;
+
+      const ths = document.querySelectorAll(".leaderboard-table th");
+      if (ths[0]) ths[0].textContent = t.colRank;
+      if (ths[1]) ths[1].textContent = t.colGame;
+      if (ths[2]) ths[2].textContent = t.colMode;
+      if (ths[3]) ths[3].textContent = t.colDiff;
+      if (ths[4]) ths[4].textContent = t.colScore;
+
+      if (backToMenuBtn) backToMenuBtn.textContent = t.backToMenu;
+      const statLabels = document.querySelectorAll(".stage-topbar .stat-label");
+      if (statLabels[0]) statLabels[0].textContent = t.scoreLabel;
+      if (statLabels[1]) statLabels[1].textContent = t.bestLabel;
+
+      if (restartGameBtn) restartGameBtn.textContent = t.restartBtn;
+      if (howToPlayBtn) howToPlayBtn.textContent = t.howToPlayBtn;
+      const howHeading = howToPlayBox?.querySelector("strong");
+      if (howHeading) howHeading.textContent = t.howToPlayHeading;
+
+      const modeLbl = document.querySelector(".mode-label");
+      if (modeLbl) modeLbl.textContent = t.modeLabel;
+      const modeNames = {
+        standard: t.modeStandard,
+        marathon: t.modeMarathon,
+        infinite: t.modeInfinite
+      };
+      document.querySelectorAll("[data-mode]").forEach((b) => {
+        if (modeNames[b.dataset.mode]) b.textContent = modeNames[b.dataset.mode];
+      });
+      if (local1v1Btn) local1v1Btn.textContent = t.mode1v1;
+
+      const modalTitle = document.getElementById("authModalTitle");
+      if (modalTitle) modalTitle.textContent = t.authModalTitle;
+      if (tabLoginBtn) tabLoginBtn.textContent = t.tabLogin;
+      if (tabSignupBtn) tabSignupBtn.textContent = t.tabSignup;
+      const fieldSpans = authForm?.querySelectorAll(".auth-field span");
+      if (fieldSpans?.[0]) fieldSpans[0].textContent = t.usernameLabel;
+      if (fieldSpans?.[1]) fieldSpans[1].textContent = t.passwordLabel;
+      if (authUsername) authUsername.placeholder = t.usernamePlaceholder;
+      if (authPassword) authPassword.placeholder = t.passwordPlaceholder;
+      if (authCancelBtn) authCancelBtn.textContent = t.cancelBtn;
+      setAuthMode(authMode);
+
+      const user = accounts.getCurrentUser();
+      if (authStatusBadge) {
+        authStatusBadge.textContent = user ? `${t.signedInPrefix}${user}` : t.guest;
+      }
+      if (streakBadgeEl) {
+        streakBadgeEl.textContent = `${t.streakPrefix}${winStreak}`;
+      }
+      if (soundToggleBtn) {
+        const lbl = soundToggleBtn.querySelector("span:last-child");
+        if (lbl) lbl.textContent = store.data.soundEnabled ? t.soundOn : t.soundOff;
+      }
+
+      const overlayTitleText = overlayTitle?.textContent || "";
+      if (overlayTitleText === "Paused") overlayTitle.textContent = currentLang === "ar" ? "متوقف مؤقتاً" : currentLang === "fr" ? "En pause" : "Paused";
+      if (overlayTitleText === "Victory!") overlayTitle.textContent = currentLang === "ar" ? "فوز!" : currentLang === "fr" ? "Victoire !" : "Victory!";
+      if (overlayTitleText === "Game Over") overlayTitle.textContent = currentLang === "ar" ? "انتهت اللعبة" : currentLang === "fr" ? "Partie terminée" : "Game Over";
+      if (overlayActionBtn?.textContent === "Resume") overlayActionBtn.textContent = t.resumeBtn;
+      if (overlayActionBtn?.textContent === "Play Again") overlayActionBtn.textContent = currentLang === "ar" ? "العب مجدداً" : currentLang === "fr" ? "Rejouer" : "Play Again";
+      if (overlayMenuBtn) overlayMenuBtn.textContent = currentLang === "ar" ? "العودة للقائمة" : currentLang === "fr" ? "Retour au menu" : "Back to Hub";
+
+    };
+
+    languageGroup?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-lang]");
+      if (!btn) return;
+      const chosen = btn.dataset.lang;
+      languageGroup.querySelectorAll("[data-lang]").forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+      });
+      applyLanguage(chosen);
+    });
+
+    applyLanguage(currentLang);
+      closeAuthModal();
+      refreshCatalog();
+      if (activeGame) activeGame.restart();
+    });
+
+    signOutBtn?.addEventListener("click", () => {
+      accounts.signOut();
+      store.setUser(null);
+      syncAuthUI();
+      refreshCatalog();
+      if (activeGame) activeGame.restart();
+    });
+
+    syncAuthUI();
+
+
+    const boardWrapperEl = document.querySelector(".board-wrapper");
     const ui = {
-      setScore: (n) => { if (scoreEl) scoreEl.textContent = String(n); },
+      setScore: (n) => {
+        if (scoreEl) {
+          scoreEl.textContent = String(n);
+          scoreEl.classList.remove("score-pulse");
+          void scoreEl.offsetWidth;
+          scoreEl.classList.add("score-pulse");
+        }
+      },
       setBest: (n) => { if (bestEl) bestEl.textContent = String(n); },
       setExtraHud: (txt) => { if (extraHudEl) extraHudEl.textContent = txt; },
       getMode: () => sessionMode,
+      isLocal1v1: () => local1v1Enabled,
+      spawnPopup: (label, tone = "accent") => {
+        if (!boardWrapperEl) return;
+        const pop = document.createElement("div");
+        pop.className = `score-popup tone-${tone}`;
+        pop.textContent = label;
+        boardWrapperEl.appendChild(pop);
+        window.setTimeout(() => pop.remove(), 820);
+      },
       showOverlay: (title, msg, btnLabel) => {
         if (!overlayEl) return;
         if (title === "Victory!") {
@@ -2815,7 +4144,8 @@
       "platformer": () => new PlatformerGame({ store, sound, ui, mountEl }),
       "simon-says": () => new SimonSequenceGame({ store, sound, ui, mountEl }),
       "color-dash": () => new ColorDashGame({ store, sound, ui, mountEl }),
-      "word-scramble": () => new WordScrambleGame({ store, sound, ui, mountEl })
+      "word-scramble": () => new WordScrambleGame({ store, sound, ui, mountEl }),
+      "connect-4": () => new Connect4Game({ store, sound, ui, mountEl })
     };
 
     let activeGame = null;
@@ -2892,6 +4222,7 @@
       });
       syncDifficultyUI();
       applyCatalogFilters();
+      renderLeaderboard();
     };
 
     difficultyGroup?.addEventListener("click", (e) => {
@@ -2949,6 +4280,9 @@
       if (activeGame) activeGame.destroy();
       activeGame = factory();
       titleEl.textContent = activeGame.title;
+      const thumbEl = document.getElementById("activeGameThumb");
+      const cardImg = document.querySelector(`[data-game-card="${id}"] .card-cover img`);
+      if (thumbEl && cardImg) { thumbEl.src = cardImg.getAttribute("src"); thumbEl.alt = activeGame.title; }
       const howText = document.getElementById("howToPlayText");
       if (howText) howText.textContent = activeGame.instructions;
       else howToPlayBox.textContent = activeGame.instructions;
@@ -2983,7 +4317,22 @@
       const favBtn = e.target.closest("[data-fav]");
       if (favBtn) {
         store.toggleFavorite(favBtn.getAttribute("data-fav"));
-        refreshCatalog();
+        window.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== gameSearchInput && !stageEl.classList.contains("hidden") === false) {
+        e.preventDefault();
+        gameSearchInput?.focus();
+      } else if (e.key === "Escape" && activeGame) {
+        if (activeGame.state === "playing") {
+          activeGame.pause();
+          pauseResumeBtn.textContent = "Resume";
+        } else if (activeGame.state === "paused") {
+          activeGame.resume();
+          pauseResumeBtn.textContent = "Pause";
+        }
+      }
+    });
+
+    refreshCatalog();
         return;
       }
 
@@ -3048,6 +4397,55 @@
       catalogEl.classList.remove("hidden");
       refreshCatalog();
     });
+
+    const leaderboardBody = document.getElementById("leaderboardBody");
+    const leaderboardGameFilter = document.getElementById("leaderboardGameFilter");
+    const clearLeaderboardBtn = document.getElementById("clearLeaderboardBtn");
+
+    if (leaderboardGameFilter) {
+      Object.entries(factories).forEach(([id, fn]) => {
+        const opt = document.createElement("option");
+        opt.value = id;
+        const sampleTitle = document.querySelector(`[data-game-card="${id}"] h2`)?.textContent || id;
+        opt.textContent = sampleTitle;
+        leaderboardGameFilter.appendChild(opt);
+      });
+      leaderboardGameFilter.addEventListener("change", () => renderLeaderboard());
+    }
+
+    clearLeaderboardBtn?.addEventListener("click", () => {
+      store.clearLeaderboard();
+      renderLeaderboard();
+    });
+
+    function renderLeaderboard() {
+      if (!leaderboardBody) return;
+      const filterGame = leaderboardGameFilter?.value || "all";
+      const list = (store.data.leaderboard || [])
+        .filter((row) => filterGame === "all" || row.gameId === filterGame)
+        .slice(0, 12);
+
+      if (!list.length) {
+        leaderboardBody.innerHTML = `<tr><td colspan="5" class="lb-empty">No runs recorded yet. Finish a game to claim a spot!</td></tr>`;
+        return;
+      }
+
+      leaderboardBody.innerHTML = list
+        .map((row, idx) => {
+          const modeLabel = row.mode === "infinite" ? "Infinite" : row.mode === "marathon" ? "Marathon" : "Standard";
+          const diffLabel = (row.difficulty || "medium").toUpperCase();
+          return `
+            <tr>
+              <td class="lb-rank">#${idx + 1}</td>
+              <td>${row.gameTitle}</td>
+              <td><span class="lb-mode lb-mode-${row.mode || "standard"}">${modeLabel}</span></td>
+              <td>${diffLabel}</td>
+              <td class="lb-score">${row.score}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
 
     refreshCatalog();
   }

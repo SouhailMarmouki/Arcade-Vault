@@ -26,6 +26,21 @@
         </div>
       </div>
 
+            <div class="auth-bar" id="authBar">
+        <span id="authStatusBadge" class="auth-badge">Guest</span>
+        <button type="button" id="openAuthBtn" class="ghost-btn">Log In / Sign Up</button>
+        <button type="button" id="signOutBtn" class="ghost-btn hidden">Sign Out</button>
+      </div>
+
+            <div class="segmented-control" role="group" aria-label="Language">
+        <span class="control-label">Lang</span>
+        <div class="seg-buttons" id="languageGroup">
+          <button type="button" class="seg-btn is-active" data-lang="en">EN</button>
+          <button type="button" class="seg-btn" data-lang="ar">العربية</button>
+          <button type="button" class="seg-btn" data-lang="fr">FR</button>
+        </div>
+      </div>
+
       <button type="button" id="soundToggleBtn" class="icon-pill" aria-pressed="true">
         <span class="status-dot"></span>
         <span>Sound: ON</span>
@@ -61,7 +76,7 @@
 
       <div class="toolbar-panel">
         <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Game Categories">
-          <button type="button" class="cat-tab is-active" data-cat="all" role="tab">All Games <span class="count-pill" id="countAll">15</span></button>
+          <button type="button" class="cat-tab is-active" data-cat="all" role="tab">All Games <span class="count-pill" id="countAll">16</span></button>
           <button type="button" class="cat-tab" data-cat="favorites" role="tab">Favorites <span class="count-pill" id="countFav">0</span></button>
           <button type="button" class="cat-tab" data-cat="puzzle" role="tab">Puzzle</button>
           <button type="button" class="cat-tab" data-cat="arcade" role="tab">Arcade</button>
@@ -77,6 +92,7 @@
       <div id="gamesCatalog" class="games-grid">
         <!-- PUZZLE GAMES -->
         <article class="game-card" data-game-card="sudoku" data-cat="puzzle">
+          <div class="card-cover"><img src="images/sudoku.jpg" alt="Sudoku puzzle grid" loading="lazy" /></div>
           <div class="card-top">
             <span class="badge badge-puzzle">Puzzle</span>
             <button type="button" class="fav-btn" data-fav="sudoku" title="Favorite" aria-label="Favorite Sudoku">☆</button>
@@ -91,6 +107,7 @@
         </article>
 
         <article class="game-card" data-game-card="memory-cards" data-cat="puzzle">
+          <div class="card-cover"><img src="images/memory-cards.jpg" alt="Memory Cards matching pairs" loading="lazy" /></div>
           <div class="card-top">
             <span class="badge badge-puzzle">Puzzle</span>
             <button type="button" class="fav-btn" data-fav="memory-cards" title="Favorite" aria-label="Favorite Memory Cards">☆</button>
@@ -105,6 +122,7 @@
         </article>
 
         <article class="game-card" data-game-card="tic-tac-toe" data-cat="puzzle">
+          <div class="card-cover"><img src="images/tic-tac-toe.jpg" alt="Tic-Tac-Toe neon grid" loading="lazy" /></div>
           <div class="card-top">
             <span class="badge badge-puzzle">Puzzle</span>
             <button type="button" class="fav-btn" data-fav="tic-tac-toe" title="Favorite" aria-label="Favorite Tic-Tac-Toe">☆</button>
@@ -119,6 +137,7 @@
         </article>
 
         <article class="game-card" data-game-card="game-2048" data-cat="puzzle">
+          <div class="card-cover"><img src="images/game-2048.jpg" alt="2048 number tiles" loading="lazy" /></div>
           <div class="card-top">
             <span class="badge badge-puzzle">Puzzle</span>
             <button type="button" class="fav-btn" data-fav="game-2048" title="Favorite" aria-label="Favorite 2048">☆</button>
@@ -133,6 +152,7 @@
         </article>
 
         <article class="game-card" data-game-card="minesweeper" data-cat="puzzle">
+          <div class="card-cover"><img src="images/minesweeper.svg" alt="Minesweeper board" loading="lazy" /></div>
           <div class="card-top">
             <span class="badge badge-puzzle">Puzzle</span>
             <button type="button" class="fav-btn" data-fav="minesweeper" title="Favorite" aria-label="Favorite Minesweeper">☆</button>
@@ -148,6 +168,7 @@
 
         <!-- ARCADE GAMES -->
         <article class="game-card" data-game-card="snake" data-cat="arcade">
+          <div class="card-cover"><img src="images/snake.svg" alt="Snake arcade game" loading="lazy" /></div>
           <div class="card-top">
             <span class="badge badge-arcade">Arcade</span>
             <button type="button" class="fav-btn" data-fav="snake" title="Favorite" aria-label="Favorite Snake">☆</button>
@@ -162,6 +183,7 @@
         </article>
 
         <article class="game-card" data-game-card="flappy-bird" data-cat="arcade">
+          <div class="card-cover"><img src="images/flappy-bird.svg" alt="Flappy Bird pipes" loading="lazy" /></div>
           <div class="card-top">
             <span class="badge badge-arcade">Arcade</span>
             <button type="button" class="fav-btn" data-fav="flappy-bird" title="Favorite" aria-label="Favorite Flappy Bird">☆</button>
@@ -176,6 +198,7 @@
         </article>
 
         <article class="game-card" data-game-card="breakout" data-cat="arcade">
+          <div class="card-cover"><img src="images/breakout.svg" alt="Breakout bricks and paddle" loading="lazy" /></div>
           <div class="card-top">
             <span class="badge badge-arcade">Arcade</span>
             <button type="button" class="fav-btn" data-fav="breakout" title="Favorite" aria-label="Favorite Breakout">☆</button>
@@ -190,6 +213,7 @@
         </article>
 
         <article class="game-card" data-game-card="space-shooter" data-cat="arcade">
+          <div class="card-cover"><img src="images/space-shooter.svg" alt="Space Shooter starship" loading="lazy" /></div>
           <div class="card-top">
             <span class="badge badge-arcade">Arcade</span>
             <button type="button" class="fav-btn" data-fav="space-shooter" title="Favorite" aria-label="Favorite Space Shooter">☆</button>
@@ -204,6 +228,7 @@
         </article>
 
         <article class="game-card" data-game-card="pong" data-cat="arcade">
+          <div class="card-cover"><img src="images/pong.svg" alt="Pong paddles and ball" loading="lazy" /></div>
           <div class="card-top">
             <span class="badge badge-arcade">Arcade</span>
             <button type="button" class="fav-btn" data-fav="pong" title="Favorite" aria-label="Favorite Pong">☆</button>
@@ -219,6 +244,7 @@
 
         <!-- RACING GAME -->
         <article class="game-card" data-game-card="racing" data-cat="racing">
+          <div class="card-cover"><img src="images/racing.svg" alt="Turbo Racer track" loading="lazy" /></div>
           <div class="card-top">
             <span class="badge badge-racing">Racing</span>
             <button type="button" class="fav-btn" data-fav="racing" title="Favorite" aria-label="Favorite Turbo Racer">☆</button>
@@ -234,6 +260,7 @@
 
         <!-- PLATFORM GAME -->
         <article class="game-card" data-game-card="platformer" data-cat="platform">
+          <div class="card-cover"><img src="images/platformer.svg" alt="Sky Hopper platforms" loading="lazy" /></div>
           <div class="card-top">
             <span class="badge badge-platform">Platform</span>
             <button type="button" class="fav-btn" data-fav="platformer" title="Favorite" aria-label="Favorite Sky Hopper">☆</button>
@@ -249,6 +276,7 @@
       
         <!-- NEW ARCADE & REFLEX GAMES -->
         <article class="game-card" data-game-card="simon-says" data-cat="arcade">
+          <div class="card-cover"><img src="images/simon-says.svg" alt="Simon Sequence color pads" loading="lazy" /></div>
           <div class="card-top">
             <span class="badge badge-arcade">Arcade</span>
             <button type="button" class="fav-btn" data-fav="simon-says" title="Favorite" aria-label="Favorite Simon Sequence">☆</button>
@@ -263,6 +291,7 @@
         </article>
 
         <article class="game-card" data-game-card="color-dash" data-cat="arcade">
+          <div class="card-cover"><img src="images/color-dash.svg" alt="Color Dash rotating shield" loading="lazy" /></div>
           <div class="card-top">
             <span class="badge badge-arcade">Arcade</span>
             <button type="button" class="fav-btn" data-fav="color-dash" title="Favorite" aria-label="Favorite Color Dash">☆</button>
@@ -277,6 +306,7 @@
         </article>
 
         <article class="game-card" data-game-card="word-scramble" data-cat="puzzle">
+          <div class="card-cover"><img src="images/word-scramble.svg" alt="Word Scramble letter tiles" loading="lazy" /></div>
           <div class="card-top">
             <span class="badge badge-puzzle">Puzzle</span>
             <button type="button" class="fav-btn" data-fav="word-scramble" title="Favorite" aria-label="Favorite Word Scramble">☆</button>
@@ -289,12 +319,56 @@
           </div>
           <button type="button" class="play-btn" data-play="word-scramble">Play Now</button>
         </article>
+      
+        <article class="game-card" data-game-card="connect-4" data-cat="puzzle">
+          <div class="card-cover"><img src="images/tic-tac-toe.jpg" alt="Connect 4 vertical disc grid" loading="lazy" /></div>
+          <div class="card-top">
+            <span class="badge badge-puzzle">Puzzle</span>
+            <button type="button" class="fav-btn" data-fav="connect-4" title="Favorite" aria-label="Favorite Connect 4">☆</button>
+          </div>
+          <h2>Connect 4</h2>
+          <p>Drop colored discs to connect 4 in a row — play vs AI or 1v1 Local.</p>
+          <div class="progress-strip">
+            <span class="card-meta" data-stats="connect-4">Best: 0 · Played: 0</span>
+            <span class="level-tag" data-level="connect-4">Lv.1</span>
+          </div>
+          <button type="button" class="play-btn" data-play="connect-4">Play Now</button>
+        </article>
       </div>
 
       <div id="emptyFilterState" class="empty-state hidden">
         <p>No games match your current filter or search.</p>
         <button type="button" id="resetFiltersBtn">Reset Filters</button>
       </div>
+
+      <section id="leaderboardSection" class="leaderboard-section" aria-label="Leaderboard">
+        <div class="leaderboard-header">
+          <div>
+            <span class="hero-eyebrow">Local Hall of Fame</span>
+            <h3>Leaderboard — Top Runs</h3>
+          </div>
+          <div class="leaderboard-controls">
+            <select id="leaderboardGameFilter" aria-label="Filter Leaderboard by Game">
+              <option value="all">All Games</option>
+            </select>
+            <button type="button" id="clearLeaderboardBtn" class="ghost-btn">Clear Board</button>
+          </div>
+        </div>
+        <div class="leaderboard-table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Game</th>
+                <th>Mode</th>
+                <th>Diff</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </section>
     </section>
 
     <section id="gameStage" class="game-stage hidden" aria-live="polite">
@@ -302,6 +376,7 @@
         <button type="button" id="backToMenuBtn" class="ghost-btn">← All Games</button>
 
         <div class="stage-title-group">
+          <img id="activeGameThumb" class="stage-thumb" src="" alt="" />
           <h2 id="activeGameTitle">Game</h2>
           <span id="activeDiffBadge" class="diff-pill">Medium</span>
         </div>
@@ -330,6 +405,8 @@
           <span class="mode-label">Mode</span>
           <button type="button" class="mode-btn is-active" data-mode="standard">Standard</button>
           <button type="button" class="mode-btn" data-mode="marathon">Marathon</button>
+          <button type="button" class="mode-btn" data-mode="infinite">Infinite</button>
+          <button type="button" id="local1v1Btn" class="mode-btn" data-1v1="off" title="Local 2-Player (Tic-Tac-Toe &amp; Pong)">1v1 Local</button>
         </div>
 
         <span id="streakBadge" class="streak-chip">Streak: 0</span>
@@ -367,6 +444,39 @@
       </div>
     </section>
   </main>
+
+    <div id="authModal" class="auth-modal hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="auth-card">
+      <div class="auth-card-head">
+        <h2 id="authModalTitle">Account Access</h2>
+        <button type="button" id="closeAuthBtn" class="ghost-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" id="tabLoginBtn" class="seg-btn is-active" role="tab">Log In</button>
+        <button type="button" id="tabSignupBtn" class="seg-btn" role="tab">Sign Up</button>
+      </div>
+      <form id="authForm" class="auth-form">
+        <label class="auth-field">
+          <span>Username</span>
+          <input type="text" id="authUsername" autocomplete="username" placeholder="e.g. player_one" required />
+        </label>
+        <label class="auth-field">
+          <span>Password / PIN</span>
+          <input type="password" id="authPassword" autocomplete="current-password" placeholder="At least 4 characters" required />
+        </label>
+        <p id="authErrorMsg" class="auth-error hidden"></p>
+        <div class="auth-actions">
+          <button type="submit" id="authSubmitBtn" class="primary-btn">Log In</button>
+          <button type="button" id="authCancelBtn" class="ghost-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="hub-footer">
+    <span>Arcade Vault v14 · 16 Mini-Games · EN / العربية / FR</span>
+    <span>Shortcuts: <strong>Esc</strong> Pause/Resume · <strong>/</strong> Search</span>
+  </footer>
 
   <script src="games-upgrade.js" defer></script>
 </body>
